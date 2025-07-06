@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Quicksand-Bold";
+  src: url("/fonts/Quicksand-Bold.ttf");
+}
+@font-face {
+  font-family: "Quicksand-Semibold";
+  src: url("/fonts/Quicksand-SemiBold.ttf");
+}
+@font-face {
+  font-family: "Quicksand-Medium";
+  src: url("/fonts/Quicksand-Medium.ttf");
+}
+@font-face {
+  font-family: "Quicksand-Regular";
+  src: url("/fonts/Quicksand-Regular.ttf");
+}
+@font-face {
+  font-family: "Manrope-Medium";
+  src: url("/fonts/Manrope-Medium.ttf");
+}
+
+@theme {
+  --color-primary: #1f27b6;
+  --color-light-text: #2c2c2c;
+  --color-dark-text: #1e1e1e;
+  --color-accent: #f7931a;
+  --color-accent-2: #ffc107;
+
+  --font-quicksand-bold: "Quicksand-Bold";
+  --font-quicksand-Semibold: "Quicksand-Semibold";
+  --font-quicksand-medium: "Quicksand-Medium";
+  --font-quicksand-regular: "Quicksand-Regular";
+  --font-manrope-medium: "Manrope-Medium";
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utility {
+  h1 {
+    @apply text-4xl font-quicksand-bold md:text-5xl lg:text-6xl leading-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-quicksand-Semibold md:text-3xl lg:text-4xl leading-snug;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-quicksand-Semibold mb-2;
+  }
+
+  h4 {
+    @apply text-lg font-medium mb-1;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
