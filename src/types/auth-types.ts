@@ -4,6 +4,7 @@ export interface User {
   email: string;
   token: string;
   avatar?: string;
+  role: "User" | "Admin" | "Super Admin";
 }
 
 export interface AuthContextType {

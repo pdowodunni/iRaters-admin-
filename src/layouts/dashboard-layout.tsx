@@ -4,11 +4,11 @@ import TopBar from "../components/layout/top-bar";
 
 const DashboardLayout = () => {
   return (
-    <div className="max-h-screen overflow-y-hidden w-full grid grid-cols-[256px_1fr]">
+    <div className="max-h-screen overflow-y-hidden w-full grid grid-cols-[256px_1fr] max-w-[100vw] overflow-x-hidden">
       <Sidebar />
-      <div className="w-full bg-[#D5D5D5]">
+      <div className="bg-[#F4F6FA] overflow-x-auto">
         <TopBar />
-        <main className="flex-1 p-10 bg-gray-100 w-full h-[calc(100vh-80px)] overflow-y-scroll">
+        <main className="p-10 h-[calc(100vh-80px)] max-w-[1240px] m-auto">
           <Outlet />
         </main>
       </div>

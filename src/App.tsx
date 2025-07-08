@@ -27,7 +27,7 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route path="/" element={<Leaderboard />} />
+        <Route path="/leadershipboard" element={<Leaderboard />} />
         {/* <Route path="/dashboard/settings" element={<Settings />} /> */}
       </Route>
 

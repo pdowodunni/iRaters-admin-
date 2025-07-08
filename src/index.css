@@ -29,6 +29,7 @@
   --color-dark-text: #1e1e1e;
   --color-accent: #f7931a;
   --color-accent-2: #ffc107;
+  --color-text-dark: #292d32;
 
   --font-quicksand-bold: "Quicksand-Bold";
   --font-quicksand-Semibold: "Quicksand-Semibold";
@@ -78,4 +79,88 @@
     margin: 0;
     padding: 0;
   }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* TABLE UTILITY CLASSES */
+.table-wrapper {
+  @apply pb-5;
+
+  background-color: white;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  border: 1px solid #eaecf0;
+  width: 100%;
+  overflow-x: auto; /* horizontal scroll if table too wide */
+  -webkit-overflow-scrolling: touch;
+
+  /* max-width:; */
+}
+
+.table-wrapper .table-head {
+  @apply p-5 flex justify-between items-center w-full;
+}
+
+.table-wrapper input[type="checkbox"] {
+  transform: scale(1.5);
+  margin: 0.25rem;
+  accent-color: #0070ff;
+}
+
+/* .table-wrapper .table-body {
+  border-collapse: collapse;
+  background-color: red;
+  min-height: 20px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.table-wrapper .table-body table {
+  width: 1100px;
+  overflow-x: scroll;
+  min-width: max-content;
+} */
+
+thead {
+  background-color: white;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background-color: inherit;
+  padding: 1.1rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #4b5563;
+  z-index: 1;
+  border-top: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-top: 1px solid #e5e7eb;
+}
+tbody tr {
+  background-color: #ffffff;
+}
+tbody tr:hover {
+  background-color: #f3f4f6;
+}
+
+td {
+  padding: 1.1rem 1rem;
+  color: #374151;
+  white-space: nowrap;
+}
+
+th:last-child,
+td:last-child {
+  text-align: center;
 }

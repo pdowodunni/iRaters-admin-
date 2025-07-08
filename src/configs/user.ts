@@ -5,4 +5,5 @@ export const demoUser: User = {
   name: "Dee Test'er",
   email: "deetester@gmail.com",
   token: "jbodiohipw9-30130kopdk30",
+  role: "Super Admin",
 };

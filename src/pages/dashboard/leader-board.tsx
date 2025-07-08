@@ -5,6 +5,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useMemo } from "react";
+import { Ellipses, Eye, FilterLines } from "../../assets/icons";
 
 type User = {
   rank: number;
@@ -30,6 +31,30 @@ const Leaderboard = () => {
     []
   );
 
+  function RankBadge({ rank }: { rank: number }) {
+    const trophy =
+      rank === 1
+        ? "/images/gold.png"
+        : rank === 2
+        ? "/images/silver.png"
+        : rank === 3
+        ? "/images/bronze.png"
+        : null;
+
+    return (
+      <div className="flex justify-start w-8">
+        {trophy ? (
+          <span className="flex w-full justify-between">
+            <img src={trophy} alt={`${rank} place trophy`} />
+            <span className="font-bold">{rank}</span>
+          </span>
+        ) : (
+          <span className="flex w-full justify-end font-bold">{rank}</span>
+        )}
+      </div>
+    );
+  }
+
   const columns = useMemo<ColumnDef<User>[]>(
     () => [
       {
@@ -40,16 +65,7 @@ const Leaderboard = () => {
       {
         accessorKey: "rank",
         header: "Rank",
-        cell: ({ row }) => {
-          const rank = row.original.rank;
-          return rank === 1
-            ? "🥇"
-            : rank === 2
-            ? "🥈"
-            : rank === 3
-            ? "🥉"
-            : rank;
-        },
+        cell: ({ row }) => <RankBadge rank={row.original.rank} />,
       },
       {
         accessorKey: "userId",
@@ -72,7 +88,14 @@ const Leaderboard = () => {
         id: "actions",
         header: "Action",
         cell: () => (
-          <button className="text-sm text-blue-600 hover:underline">👁</button>
+          <div className="flex justify-end gap-2">
+            <button aria-label="View details">
+              <Eye />
+            </button>
+            <button aria-label="More options">
+              <Ellipses />
+            </button>
+          </div>
         ),
       },
     ],
@@ -86,43 +109,51 @@ const Leaderboard = () => {
   });
 
   return (
-    <div className="overflow-x-auto h-[200vh]">
-      <div className="bg-white rounded-xl shadow p-4">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold">Top Users</h3>
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Top Users</p>
           <button className="text-sm text-gray-500 flex items-center space-x-1">
+            <FilterLines />
             <span>Filters</span>
-            <span>⚙️</span>
           </button>
         </div>
+        <div className="w-full overflow-x-auto">
+          <table className="min-w-[1100px] text-sm">
+            <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <tr key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <th className="px-4 py-2 whitespace-nowrap" key={header.id}>
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
 
-        <table className="min-w-full text-sm">
-          <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <th className="px-4 py-2" key={header.id}>
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="border-t hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="px-4 py-2">
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            <tbody>
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="border-t hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-2 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
