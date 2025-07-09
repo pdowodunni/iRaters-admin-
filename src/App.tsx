@@ -2,13 +2,16 @@ import { Routes, Route } from "react-router-dom";
 import DashboardLayout from "./layouts/dashboard-layout";
 import AuthLayout from "./layouts/auth-layout";
 import ProtectedRoute from "./utils/protected-route";
-import Leaderboard from "./pages/dashboard/leader-board";
+import { routes } from "./configs/route";
 
-// Pages
-// import Login from "@/pages/auth/Login";
-// import Register from "@/pages/auth/Register";
-// import Overview from "@/pages/dashboard/Overview";
-// import Settings from "@/pages/dashboard/Settings";
+// Dashboard Pages
+import System from "./pages/dashboard/system";
+import Leaderboard from "./pages/dashboard/leader-board";
+import DailyRatePage from "./pages/dashboard/system/daily-rate";
+import AssetManagement from "./pages/dashboard/system/assets-management";
+import BankAccountPage from "./pages/dashboard/system/bank-account";
+import RoleManagementPage from "./pages/dashboard/system/role-management";
+import CompanyWalletPage from "./pages/dashboard/system/company-wallet";
 
 const AppRoutes = () => {
   return (
@@ -27,8 +30,26 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route path="/leadershipboard" element={<Leaderboard />} />
-        {/* <Route path="/dashboard/settings" element={<Settings />} /> */}
+        <Route path={routes.leadershipboard} element={<Leaderboard />} />
+        <Route element={<System />}>
+          <Route path={routes.system.dailyRate} element={<DailyRatePage />} />
+          <Route
+            path={routes.system.companyWallet}
+            element={<CompanyWalletPage />}
+          />
+          <Route
+            path={routes.system.roleManagement}
+            element={<RoleManagementPage />}
+          />
+          <Route
+            path={routes.system.bankAccount}
+            element={<BankAccountPage />}
+          />
+          <Route
+            path={routes.system.assetManagement}
+            element={<AssetManagement />}
+          />
+        </Route>
       </Route>
 
       {/* Fallback */}

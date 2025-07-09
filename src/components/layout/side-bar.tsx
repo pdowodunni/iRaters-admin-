@@ -1,12 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { useState } from "react";
 import { MenuItems } from "../../utils/side-bar-items";
 // import { ChevronDownIcon } from "@heroicons/react/solid";
 import { useLocation } from "react-router-dom";
 
 const Sidebar = () => {
-  const [openOrders, setOpenOrders] = useState(false);
-  const [openManagement, setOpenManagement] = useState(false);
+  // const [openOrders, setOpenOrders] = useState(false);
+  // const [openManagement, setOpenManagement] = useState(false);
 
   // <---------- GET CURRENT PAGE FROM URL PARAMS ---------->
   function useLastPathSegment() {
@@ -16,10 +15,7 @@ const Sidebar = () => {
   }
 
   const currentPage = useLastPathSegment()[0];
-  const subPage = useLastPathSegment()[1] || null;
-
-  const menuItem =
-    "flex items-center space-x-2 px-4 py-2 hover:bg-gray-100 rounded transition";
+  // const subPage = useLastPathSegment()[1] || null;
 
   return (
     <aside className="w-[256px] bg-white h-screen">
@@ -29,7 +25,7 @@ const Sidebar = () => {
       <nav className="flex flex-col space-y-2 pt-10 px-5 text-sm h-[calc(100vh-80px)] overflow-y-auto">
         {MenuItems.map((itms, idx) => (
           <NavLink
-            to={"/"}
+            to={itms.href}
             key={idx}
             className={` ${
               currentPage.toLocaleLowerCase() === itms.name.toLowerCase()
