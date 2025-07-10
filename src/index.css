@@ -25,6 +25,7 @@
 
 @theme {
   --color-primary: #1f27b6;
+  --color-primary-2: #2222b4;
   --color-light-text: #2c2c2c;
   --color-dark-text: #1e1e1e;
   --color-accent: #f7931a;
@@ -67,7 +68,7 @@
   }
 
   p {
-    @apply leading-relaxed;
+    @apply leading-relaxed m-0 p-0;
   }
 }
 

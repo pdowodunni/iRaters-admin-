@@ -888,3 +888,180 @@ export const Edit = ({ color = "#9CA3AF" }: { color?: string }) => {
     </svg>
   );
 };
+
+export const AddCircle = ({ color = "#1F27B6" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="21"
+      height="20"
+      viewBox="0 0 21 20"
+      fill="none"
+    >
+      <path
+        d="M10.5003 18.3332C15.0837 18.3332 18.8337 14.5832 18.8337 9.99984C18.8337 5.4165 15.0837 1.6665 10.5003 1.6665C5.91699 1.6665 2.16699 5.4165 2.16699 9.99984C2.16699 14.5832 5.91699 18.3332 10.5003 18.3332Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M7.16699 10H13.8337"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M10.5 13.3332V6.6665"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const DocumentDownload = ({ color = "#292D32" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
+      fill="none"
+    >
+      <path
+        d="M8.375 10.5146V15.7646L10.125 14.0146"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M8.375 15.7646L6.625 14.0146"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M19.75 9.63965V14.0146C19.75 18.3896 18 20.1396 13.625 20.1396H8.375C4 20.1396 2.25 18.3896 2.25 14.0146V8.76465C2.25 4.38965 4 2.63965 8.375 2.63965H12.75"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M19.75 9.63965H16.25C13.625 9.63965 12.75 8.76465 12.75 6.13965V2.63965L19.75 9.63965Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const SMS = ({ color = "#9CA3AF" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="19"
+      height="20"
+      viewBox="0 0 12 13"
+      fill="none"
+    >
+      <path
+        d="M8.5 10.9366H3.5C2 10.9366 1 10.1866 1 8.43665V4.93665C1 3.18665 2 2.43665 3.5 2.43665H8.5C10 2.43665 11 3.18665 11 4.93665V8.43665C11 10.1866 10 10.9366 8.5 10.9366Z"
+        stroke={color}
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M8.5 5.18665L6.935 6.43665C6.42 6.84665 5.575 6.84665 5.06 6.43665L3.5 5.18665"
+        stroke={color}
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+export const LockIcon = ({ color = "#9CA3AF" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="19"
+      height="20"
+      viewBox="0 0 18 19"
+      fill="none"
+    >
+      <path
+        d="M4.5 8.18665V6.68665C4.5 4.20415 5.25 2.18665 9 2.18665C12.75 2.18665 13.5 4.20415 13.5 6.68665V8.18665"
+        stroke={color}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M12.75 17.1866H5.25C2.25 17.1866 1.5 16.4366 1.5 13.4366V11.9366C1.5 8.93665 2.25 8.18665 5.25 8.18665H12.75C15.75 8.18665 16.5 8.93665 16.5 11.9366V13.4366C16.5 16.4366 15.75 17.1866 12.75 17.1866Z"
+        stroke={color}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M11.9978 12.6866H12.0046"
+        stroke={color}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M8.99686 12.6866H9.00359"
+        stroke={color}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M5.99588 12.6866H6.00262"
+        stroke={color}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+// GRADIENT BACKROUND ON AUTH SCREEN
+export const GradientBackground = () => {
+  return (
+    <div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="497"
+        height="445"
+        viewBox="0 0 497 445"
+        fill="none"
+      >
+        <path
+          d="M149.322 84.6756C70.5356 92.6002 16.9464 30.1938 0 -2L502 0.16689V444.689H445.932C272.323 421.163 301.549 327.367 337.862 283.41C359.069 252.558 397.417 178.223 381.148 127.704C360.812 64.5545 247.804 74.7698 149.322 84.6756Z"
+          fill="url(#paint0_linear_1304_4635)"
+        />
+        <defs>
+          <linearGradient
+            id="paint0_linear_1304_4635"
+            x1="251"
+            y1="-2"
+            x2="251"
+            y2="444.689"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#2E3891" />
+            <stop offset="1" stop-color="#4E5FF7" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  );
+};

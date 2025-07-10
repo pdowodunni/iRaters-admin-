@@ -15,12 +15,12 @@ import type { MenuItemsTypes } from "../types/side-bar";
 export const MenuItems: MenuItemsTypes[] = [
   {
     name: "Dashboard",
-    href: "/",
+    href: routes.dashboard,
     badge: "string",
     icon: Dashboard,
   },
   {
-    name: "leadershipboard",
+    name: "Leadershipboard",
     href: routes.leadershipboard,
     badge: "string",
     icon: Crown,
@@ -33,7 +33,7 @@ export const MenuItems: MenuItemsTypes[] = [
   },
   {
     name: "Management",
-    href: routes.management.dashboard,
+    href: routes.management.user,
     badge: "string",
     icon: Briefcase,
   },

@@ -12,17 +12,30 @@ import AssetManagement from "./pages/dashboard/system/assets-management";
 import BankAccountPage from "./pages/dashboard/system/bank-account";
 import RoleManagementPage from "./pages/dashboard/system/role-management";
 import CompanyWalletPage from "./pages/dashboard/system/company-wallet";
+import ActivityLogPage from "./pages/dashboard/activity-tracker";
+import UserManagementPage from "./pages/dashboard/user-management";
+import TransactionsPage from "./pages/dashboard/transaction";
+import ReportsPage from "./pages/dashboard/reports";
+import DashboardPage from "./pages/dashboard/hero";
+import LoginForm from "./pages/auth/login";
+import ForgotPasswordForm from "./pages/auth/forgot-password";
 
 const AppRoutes = () => {
   return (
     <Routes>
       {/* Auth Pages */}
       <Route element={<AuthLayout />}>
-        {/* <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} /> */}
+        <Route
+          path={routes.login}
+          element={<LoginForm onSubmit={() => {}} />}
+        />
+        <Route
+          path={routes.forgotPassword}
+          element={<ForgotPasswordForm onSubmit={() => {}} />}
+        />
       </Route>
 
-      {/* Protected Dashboard */}
+      {/* Protected Dashboard Pages */}
       <Route
         element={
           <ProtectedRoute>
@@ -30,7 +43,12 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
+        <Route path={routes.dashboard} element={<DashboardPage />} />
         <Route path={routes.leadershipboard} element={<Leaderboard />} />
+        <Route path={routes.activityTracker} element={<ActivityLogPage />} />
+        <Route path={routes.management.user} element={<UserManagementPage />} />
+        <Route path={routes.transactions} element={<TransactionsPage />} />
+        <Route path={routes.reports} element={<ReportsPage />} />
         <Route element={<System />}>
           <Route path={routes.system.dailyRate} element={<DailyRatePage />} />
           <Route

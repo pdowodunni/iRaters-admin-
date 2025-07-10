@@ -1,6 +1,10 @@
-import { Dashboard } from "../assets/icons";
-
 export const routes = {
+  // AUTH
+  login: "/auth/login",
+  forgotPassword: "/auth/forgot-password",
+
+  // DASHBOARD
+  dashboard: "/dashboard",
   leadershipboard: "/leadershipboard",
   orders: {
     dashboard: "/orders",
@@ -10,12 +14,11 @@ export const routes = {
     review: (orderId: string) => `/orders/review/${orderId}`,
   },
   management: {
-    dashboard: "/management",
     user: "/management/user",
+    userDetails: (userId: string) => `/management/user/${userId}`,
   },
   transactions: "/transactions",
   system: {
-    // dashboard: "/system",
     dailyRate: "/system/daily-rate",
     assetManagement: "/system/asset-management",
     companyWallet: "/system/company-wallet",
