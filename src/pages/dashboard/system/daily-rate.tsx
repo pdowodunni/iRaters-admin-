@@ -22,9 +22,9 @@ const DailyRatePage = () => {
   return (
     <div className="w-full">
       <div className="bg-white rounded-xl shadow p-6">
-        <p className="text-[16px] font-quicksand-Semibold mb-4">Daily Rate</p>
+        <p className="text-[16px] font-quicksand-Semibold">Daily Rate</p>
 
-        <div className="flex flex-col md:flex-row md:items-center md:space-x-6">
+        <div className="flex flex-col md:flex-row md:items-center md:space-x-6 mt-3 mb-1">
           <input
             type="text"
             value={rate}

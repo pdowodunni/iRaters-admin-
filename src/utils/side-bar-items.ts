@@ -26,10 +26,32 @@ export const MenuItems: MenuItemsTypes[] = [
     icon: Crown,
   },
   {
-    name: "Order",
+    name: "Orders",
     href: routes.orders.dashboard,
     badge: "string",
     icon: Reciept,
+    hasDropDown: [
+      {
+        name: "All",
+        href: routes.orders.dashboard,
+        badge: "string",
+      },
+      {
+        name: "Pending",
+        href: routes.orders.pending,
+        badge: "string",
+      },
+      {
+        name: "Cancelled",
+        href: routes.orders.cancelled,
+        badge: "string",
+      },
+      {
+        name: "Failed",
+        href: routes.orders.failed,
+        badge: "string",
+      },
+    ],
   },
   {
     name: "Management",

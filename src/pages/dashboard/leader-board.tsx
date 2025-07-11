@@ -88,7 +88,7 @@ const Leaderboard = () => {
         id: "actions",
         header: "Action",
         cell: () => (
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 pr-4">
             <button aria-label="View details">
               <Eye />
             </button>
@@ -119,7 +119,7 @@ const Leaderboard = () => {
           </button>
         </div>
         <div className="w-full overflow-x-auto">
-          <table className="min-w-[1100px] text-sm">
+          <table className="min-w-[1100px] text-sm w-full">
             <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
               {table.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>

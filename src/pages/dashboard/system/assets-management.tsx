@@ -6,10 +6,13 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useMemo } from "react";
-// import { ReactComponent as FilterIcon } from "../../assets/icons/filter.svg";
-// import { ReactComponent as ExportIcon } from "../../assets/icons/export.svg";
-// import { ReactComponent as EditIcon } from "../../assets/icons/edit.svg";
-// import { ReactComponent as MoreIcon } from "../../assets/icons/more.svg";
+import StatusBadge from "../../../components/shared/status-badge";
+import {
+  DownloadCloud,
+  Edit,
+  Ellipses,
+  FilterLines,
+} from "../../../assets/icons";
 
 type Asset = {
   id: string;
@@ -38,7 +41,7 @@ const AssetManagement = () => {
       },
       {
         id: "eth",
-        logoUrl: "/images/ethereum.png",
+        logoUrl: "/images/etherium.png",
         name: "Ethereum",
         network: "TRC20",
         symbol: "ETH",
@@ -107,36 +110,26 @@ const AssetManagement = () => {
         id: "status",
         header: "Status",
         cell: ({ row }) => {
-          const active = (row.original as Asset).isActive;
-          return (
-            <span
-              className={`px-2 py-1 text-xs font-medium rounded-full ${
-                active
-                  ? "bg-green-100 text-green-800"
-                  : "bg-gray-200 text-gray-600"
-              }`}
-            >
-              {active ? "Active" : "Inactive"}
-            </span>
-          );
+          const s = row.original.isActive;
+          return <StatusBadge status={s ? "active" : "inactive"} />;
         },
       },
       {
         id: "actions",
         header: "Action",
         cell: () => (
-          <div className="flex justify-end space-x-2">
+          <div className="pr-2 not-first-of-type:flex justify-end space-x-2">
             <button
               aria-label="Edit asset"
               className="p-1 hover:bg-gray-100 rounded"
             >
-              {/* <EditIcon className="h-5 w-5 text-gray-600" /> */}
+              <Edit />
             </button>
             <button
               aria-label="More options"
               className="p-1 hover:bg-gray-100 rounded"
             >
-              {/* <MoreIcon className="h-5 w-5 text-gray-600" /> */}
+              <Ellipses />
             </button>
           </div>
         ),
@@ -156,60 +149,67 @@ const AssetManagement = () => {
   // 4. RENDER
   return (
     <div className="w-full">
-      {/* Header with title + controls */}
-      <div className="bg-white rounded-xl shadow p-4 mb-6 flex justify-between items-center">
-        <h2 className="text-lg font-semibold">Assets</h2>
-        <div className="flex space-x-3">
-          <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-            {/* <FilterIcon className="h-5 w-5" /> */}
-            <span>Filters</span>
-          </button>
-          <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-            {/* <ExportIcon className="h-5 w-5" /> */}
-            <span>Export</span>
-          </button>
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Assests</p>
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Filters
+              </span>
+            </button>
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+              <DownloadCloud />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Export
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
+        {/* Table */}
+        <div className="w-full overflow-x-auto">
+          <table className="min-w-[1100px] text-sm w-full">
+            <thead className="bg-gray-50 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <tr key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <th key={header.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-      {/* Table */}
-      <div className="table-wrapper overflow-x-auto bg-white rounded-xl shadow">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-left text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <th key={header.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        {/* Add Assets link at bottom */}
-        <div className="p-4">
-          <button className="flex items-center space-x-2 text-blue-600 hover:underline">
-            <span className="text-xl">+</span>
-            <span>Add Assets</span>
-          </button>
+          {/* Add Assets link at bottom */}
+          <div className="p-4">
+            <button className="flex items-center space-x-2 text-primary-2 hover:underline">
+              <span className="text-xl">+</span>
+              <span>Add Assets</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

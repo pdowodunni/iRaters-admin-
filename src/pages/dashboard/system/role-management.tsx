@@ -120,54 +120,62 @@ export default function RoleManagementPage() {
 
   // 4. RENDER
   return (
-    <div className="w-full space-y-6">
-      {/* Header with title + controls */}
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-center">
-        <h2 className="text-lg font-semibold">Role Management</h2>
-        <div className="flex space-x-3">
-          <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-            <FilterLines />
-            <span>Filters</span>
-          </button>
-          <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-            <DownloadCloud />
-            <span>Assign Role</span>
-          </button>
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Role Management</p>
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Filters
+              </span>
+            </button>
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+              <DownloadCloud />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Export
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Table */}
-      <div className="table-wrapper overflow-x-auto bg-white rounded-xl shadow">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-left text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((header) => (
-                  <th key={header.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        {/* Table */}
+        <div className="w-full overflow-x-auto">
+          <table className="min-w-[1100px] text-sm w-full">
+            <thead className="bg-gray-50 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((header) => (
+                    <th key={header.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

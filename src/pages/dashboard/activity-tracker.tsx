@@ -1,13 +1,12 @@
 // src/pages/dashboard/ActivityLogPage.tsx
-import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
+import React, { useMemo, useState } from "react";
 import {
   useReactTable,
   getCoreRowModel,
   type ColumnDef,
   flexRender,
 } from "@tanstack/react-table";
-import { DocumentDownload, Eye, FilterLines } from "../../assets/icons";
+import { Eye, FilterLines, CloseCircle as CloseIcon } from "../../assets/icons";
 
 type Activity = {
   id: string;
@@ -15,10 +14,12 @@ type Activity = {
   action: string;
   timestamp: string; // ISO
   transactionId?: string;
+  device?: string;
+  ipAddress?: string;
 };
 
 export default function ActivityLogPage() {
-  // 1. Mock data
+  // 1) your mock data
   const data = useMemo<Activity[]>(
     () =>
       Array.from({ length: 12 }).map((_, i) => ({
@@ -30,32 +31,52 @@ export default function ActivityLogPage() {
           "Changed BTC rate",
           "Rejected Order",
         ][i % 4],
-        timestamp: "2025-06-26T09:21:00",
+        timestamp: "2025-06-26T10:01:00",
         transactionId: i % 2 === 0 ? `#ORD3722${i}` : undefined,
+        device: "Chrome on MacOS",
+        ipAddress: "192.168.0.23",
       })),
     []
   );
 
-  // 2. Columns
+  // 2) table selection state (same as before)
+  const [rowSelection, setRowSelection] = useState({});
   const columns = useMemo<ColumnDef<Activity>[]>(
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-150 mx-auto" />,
+        header: ({ table }) => (
+          <input
+            type="checkbox"
+            checked={table.getIsAllRowsSelected()}
+            ref={(el) =>
+              el && (el.indeterminate = table.getIsSomeRowsSelected())
+            }
+            onChange={table.getToggleAllRowsSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        cell: ({ row }) => (
+          <input
+            type="checkbox"
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
         size: 48,
       },
       {
         accessorKey: "adminEmail",
         header: "Admin Email",
         cell: ({ getValue }) => (
-          <span className="text-blue-600 underline">{getValue<string>()}</span>
+          <span className="text-primary-2 font-quicksand-bold">
+            {getValue<string>()}
+          </span>
         ),
       },
-      {
-        accessorKey: "action",
-        header: "Action Performed",
-      },
+      { accessorKey: "action", header: "Action Performed" },
       {
         accessorKey: "timestamp",
         header: "Timestamp",
@@ -84,13 +105,13 @@ export default function ActivityLogPage() {
         id: "actions",
         header: "Action",
         cell: ({ row }) => (
-          <Link
-            to={`/activity/${row.original.id}`}
+          <button
+            onClick={() => openDetails(row.original.id)}
             aria-label="View activity detail"
             className="p-1 hover:bg-gray-100 rounded"
           >
             <Eye />
-          </Link>
+          </button>
         ),
         size: 48,
       },
@@ -101,54 +122,128 @@ export default function ActivityLogPage() {
   const table = useReactTable({
     data,
     columns,
+    state: { rowSelection },
+    onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
   });
 
-  // 3. Render
+  // 3) modal state
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openDetails = (id: string) => setOpenId(id);
+  const closeDetails = () => setOpenId(null);
+  const details = openId ? data.find((a) => a.id === openId) : null;
+
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-semibold">Activity Log</h2>
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Activity Log</p>
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span>Filters</span>
+            </button>
+            <button className="flex items-center text-primary-2 hover:underline">
+              <span>Download All</span>
+            </button>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-[1100px] text-sm w-full">
+            <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((h) => (
+                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(h.column.columnDef.header, h.getContext())}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-center">
-        <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-          <FilterLines />
-          <span>Filters</span>
-        </button>
-        <button className="flex items-center space-x-1 text-blue-600 hover:underline">
-          <DocumentDownload />
-          <span>Download All</span>
-        </button>
-      </div>
+        {/* 4) Modal */}
+        {details && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg w-[600px] p-0 relative">
+              <div className="w-full border-b-1 flex items-center justify-between mb-4 px-6 py-3">
+                <p className="text-xl font-quicksand-Semibold mb-4">
+                  Action Details
+                </p>
+                <button onClick={closeDetails} className="">
+                  <CloseIcon />
+                </button>
+              </div>
 
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((h) => (
-                  <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(h.column.columnDef.header, h.getContext())}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              <div className="p-6">
+                <div className="bg-gray-50 p-6 rounded-lg space-y-3 ">
+                  <DetailRow label="Admin Email" value={details.adminEmail} />
+                  <DetailRow label="Action" value={details.action} />
+                  <DetailRow
+                    label="Details"
+                    value={
+                      details.action.includes("rate")
+                        ? `Changed BTC rate from ₦1,400,000 to ₦1,475,000`
+                        : details.transactionId
+                        ? `Order ${details.transactionId}`
+                        : "—"
+                    }
+                  />
+                  <DetailRow
+                    label="Date & Time"
+                    value={new Date(details.timestamp).toLocaleString(
+                      undefined,
+                      {
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                      }
+                    )}
+                  />
+                  <DetailRow
+                    label="Transaction ID"
+                    value={details.transactionId ?? "—"}
+                  />
+                  <DetailRow label="Device" value={details.device!} />
+                  <DetailRow label="IP Address" value={details.ipAddress!} />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
+// small helper component
+const DetailRow: React.FC<{ label: string; value: string }> = ({
+  label,
+  value,
+}) => (
+  <div className="flex justify-between">
+    <span className="font-medium text-gray-600">{label}</span>
+    <span className="text-gray-800">{value}</span>
+  </div>
+);

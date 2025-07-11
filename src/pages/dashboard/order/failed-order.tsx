@@ -1,0 +1,195 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import {
+  useReactTable,
+  getCoreRowModel,
+  type ColumnDef,
+  flexRender,
+} from "@tanstack/react-table";
+import { Menu } from "@headlessui/react";
+import {
+  DownloadCloud,
+  Ellipses,
+  Eye,
+  FilterLines,
+} from "../../../assets/icons";
+import StatusBadge from "../../../components/shared/status-badge";
+
+// 1. Define your order type
+type Order = {
+  id: string;
+  userId: string;
+  orderType: string;
+  fiatAmount: number;
+  cryptoAmount: string;
+  admin: string;
+  date: string; // ISO
+  status: "completed" | "pending" | "cancelled" | "failed";
+};
+
+// 2. Mock data
+const allOrders: Order[] = Array.from({ length: 30 }).map((_, i) => ({
+  id: `ord-${i + 1}`,
+  userId: `usr__8Xf92LpTq${7 + (i % 5)}`,
+  orderType: ["Buy BTC", "Buy USDT", "Buy ETH", "Sell USDT"][i % 4],
+  fiatAmount: 500_000,
+  cryptoAmount: ["0.0012 BTC", "100 USDT", "0.45 ETH", "0.0021 BTC"][i % 4],
+  admin: "Abolaji Joseph",
+  date: "2025-05-31T10:45:00",
+  status: ["completed", "cancelled", "pending", "failed"][
+    i % 4
+  ] as Order["status"],
+}));
+
+export default function FailedOrdersPage() {
+  // 4. Filtered data
+  const data = useMemo(() => {
+    let d = allOrders;
+    d = d.filter((o) => o.status === "failed");
+    return d;
+  }, []);
+
+  // 5. Column definitions
+  const columns = useMemo<ColumnDef<Order>[]>(
+    () => [
+      {
+        id: "select",
+        header: () => <input type="checkbox" />,
+        cell: () => <input type="checkbox" />,
+      },
+      { accessorKey: "userId", header: "User ID" },
+      { accessorKey: "orderType", header: "Order Type" },
+      {
+        accessorKey: "fiatAmount",
+        header: "Amount",
+        cell: ({ getValue }) =>
+          `₦${Number(getValue<number>()).toLocaleString()}`,
+      },
+      { accessorKey: "cryptoAmount", header: "Crypto" },
+      { accessorKey: "admin", header: "Admin" },
+      {
+        accessorKey: "date",
+        header: "Date",
+        cell: ({ getValue }) => {
+          const d = new Date(getValue<string>());
+          return (
+            d.toLocaleDateString(undefined, {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            }) +
+            " " +
+            d.toLocaleTimeString(undefined, {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          );
+        },
+      },
+      {
+        id: "status",
+        header: "Status",
+        cell: ({ row }) => <StatusBadge status={row.original.status} />,
+      },
+      {
+        id: "actions",
+        header: "Action",
+        cell: ({ row }) => (
+          <div className="flex items-center justify-end space-x-2">
+            <Link
+              to={`/orders/${row.original.id}`}
+              className="p-1 hover:bg-gray-100 rounded"
+              aria-label="View order"
+            >
+              <Eye />
+            </Link>
+            <Menu as="div" className="relative">
+              <Menu.Button className="p-1 hover:bg-gray-100 rounded">
+                <Ellipses />
+              </Menu.Button>
+              <Menu.Items className="absolute right-0 mt-2 w-32 bg-white border rounded shadow-lg z-10">
+                <Menu.Item>
+                  {({ active }) => (
+                    <button
+                      className={`w-full text-left px-4 py-2 text-sm ${
+                        active ? "bg-gray-100" : ""
+                      }`}
+                      onClick={() => console.log("Flag", row.original.id)}
+                    >
+                      Flag
+                    </button>
+                  )}
+                </Menu.Item>
+              </Menu.Items>
+            </Menu>
+          </div>
+        ),
+        size: 80,
+      },
+    ],
+    []
+  );
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return (
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Crypto Orders</p>
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Filters
+              </span>
+            </button>
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+              <DownloadCloud />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Export
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="w-full overflow-x-auto">
+          <table className="min-w-[1100px] text-sm w-full">
+            <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((h) => (
+                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(h.column.columnDef.header, h.getContext())}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

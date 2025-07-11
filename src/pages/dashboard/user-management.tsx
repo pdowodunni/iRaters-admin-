@@ -1,67 +1,108 @@
-// src/pages/dashboard/UserManagement.tsx
-import { useMemo } from "react";
+// src/pages/dashboard/UserManagementPage.tsx
+import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
+  useReactTable,
+  getCoreRowModel,
   type ColumnDef,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
 } from "@tanstack/react-table";
 import { Menu } from "@headlessui/react";
-import { Ellipses, Eye, FilterLines } from "../../assets/icons";
+import { Ellipses, Eye, FilterLines, AddCircle } from "../../assets/icons";
+import StatusBadge from "../../components/shared/status-badge";
+// import { users, UserDetails } from "../../data/users";
 
-type User = {
+type UserSummary = Pick<
+  UserDetails,
+  "id" | "name" | "email" | "phone" | "transactions" | "joinedAt" | "kycStatus"
+>;
+
+// src/data/users.ts
+
+export interface UserDetails {
   id: string;
   name: string;
   email: string;
   phone: string;
   transactions: number;
-  joinedAt: string; // ISO datetime
-  kycStatus: "Verified" | "Pending" | "Unverified";
-};
+  joinedAt: string;
+  kycStatus: "verified" | "pending" | "unverified";
+  // full details:
+  referralCode: string;
+  referrals: number;
+  registrationDate: string;
+  kycDocumentType: string;
+  kycApprovalDate: string;
+  flagged: boolean;
+  accountStatus: "Active" | "Suspended" | "Banned";
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
+  dateLinked: string;
+  lastLogin: string;
+  lastIp: string;
+}
+
+export const users: UserDetails[] = Array.from({ length: 20 }).map((_, i) => {
+  const id = `usr-${i + 1}`;
+  return {
+    id,
+    name: `Jemimah Darlington ${i + 1}`,
+    email: `Jemimah Darlington${i + 1}@example.com`,
+    phone: `0801234${(5600 + i).toString().padStart(4, "0")}`,
+    transactions: 500_000 + i * 1000,
+    joinedAt: "2025-05-31T10:45:00",
+    kycStatus: ["verified", "pending", "unverified"][i % 3] as any,
+    referralCode: `REF${1000 + i}`,
+    referrals: i % 10,
+    registrationDate: "2025-05-12",
+    kycDocumentType: ["NIN", "Passport"][i % 2],
+    kycApprovalDate: "2025-06-22",
+    flagged: i % 5 === 0,
+    accountStatus: ["Active", "Suspended", "Banned"][i % 3] as any,
+    bankName: ["Kuda PLC", "GTBank"][i % 2],
+    accountNumber: (1234567890 + i).toString(),
+    accountHolder: `User ${i + 1}`,
+    dateLinked: "2025-06-23",
+    lastLogin: "2025-06-30T10:45:00",
+    lastIp: `+2348123456${(100 + i).toString().padStart(3, "0")}`,
+  };
+});
 
 export default function UserManagementPage() {
-  // 1. mock data
-  const data = useMemo<User[]>(
+  // slice down to summary
+  const data = useMemo<UserSummary[]>(
     () =>
-      Array.from({ length: 20 }).map((_, i) => ({
-        id: `usr-${i + 1}`,
-        name: "Jemimah Darlington",
-        email: "jemimahdarlington@gmail.com",
-        phone: "08012345678",
-        transactions: 500_000,
-        joinedAt: "2025-05-31T10:45:00",
-        kycStatus: ["Verified", "Pending", "Unverified"][
-          i % 3
-        ] as User["kycStatus"],
-      })),
+      users.map(
+        ({ id, name, email, phone, transactions, joinedAt, kycStatus }) => ({
+          id,
+          name,
+          email,
+          phone,
+          transactions,
+          joinedAt,
+          kycStatus,
+        })
+      ),
     []
   );
 
-  // 2. column definitions
-  const columns = useMemo<ColumnDef<User>[]>(
+  const columns = useMemo<ColumnDef<UserSummary>[]>(
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        size: 48,
+        header: () => <input type="checkbox" />,
+        cell: () => <input type="checkbox" />,
       },
       {
         accessorKey: "name",
         header: "Name",
         cell: ({ getValue }) => (
-          <span className="font-medium">{getValue<string>()}</span>
+          <span className="font-quicksand-bold">{getValue<string>()}</span>
         ),
       },
-      {
-        accessorKey: "email",
-        header: "Email",
-      },
-      {
-        accessorKey: "phone",
-        header: "Phone Number",
-      },
+      { accessorKey: "email", header: "Email" },
+      { accessorKey: "phone", header: "Phone Number" },
       {
         accessorKey: "transactions",
         header: "Transactions",
@@ -70,52 +111,40 @@ export default function UserManagementPage() {
       {
         accessorKey: "joinedAt",
         header: "Date Joined",
-        cell: ({ getValue }) =>
-          new Date(getValue<string>()).toLocaleDateString(undefined, {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-          }) +
-          " " +
-          new Date(getValue<string>()).toLocaleTimeString(undefined, {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-      },
-      {
-        id: "kycStatus",
-        header: "KYC Status",
-        cell: ({ row }) => {
-          const status = row.original.kycStatus;
-          const colors = {
-            Verified: "bg-green-100 text-green-800",
-            Pending: "bg-yellow-100 text-yellow-800",
-            Unverified: "bg-gray-200 text-gray-600",
-          } as const;
+        cell: ({ getValue }) => {
+          const d = new Date(getValue<string>());
           return (
-            <span
-              className={`px-2 py-1 text-xs font-medium rounded-full ${colors[status]}`}
-            >
-              {status}
-            </span>
+            d.toLocaleDateString(undefined, {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            }) +
+            " " +
+            d.toLocaleTimeString(undefined, {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
           );
         },
+      },
+      {
+        id: "status",
+        header: "Status",
+        cell: ({ row }) => <StatusBadge status={row.original.kycStatus} />,
       },
       {
         id: "actions",
         header: "Action",
         cell: ({ row }) => (
           <div className="flex items-center justify-end space-x-2">
-            {/* View details */}
             <Link
-              to={`/users/${row.original.id}`}
+              to={`/management/user/${row.original.id}`}
+              state={users.find((u) => u.id === row.original.id)}
               className="p-1 hover:bg-gray-100 rounded"
               aria-label="View user details"
             >
               <Eye />
             </Link>
-
-            {/* Dropdown */}
             <Menu as="div" className="relative">
               <Menu.Button className="p-1 hover:bg-gray-100 rounded">
                 <Ellipses />
@@ -151,56 +180,57 @@ export default function UserManagementPage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
-  // 3. render
   return (
-    <div className="w-full space-y-6">
-      <h2 className="text-xl font-semibold">Users List</h2>
-
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-center">
-        <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-          <FilterLines />
-          <span>Filters</span>
-        </button>
-        <Link
-          to="/users/new"
-          className="inline-flex items-center space-x-1 px-4 py-2 border border-blue-600 text-blue-600 rounded hover:bg-blue-50"
-        >
-          <span className="text-xl">+</span>
-          <span>Add New User</span>
-        </Link>
-      </div>
-
-      <div className="table-wrapper overflow-x-auto bg-white rounded-xl shadow">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-left text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((header) => (
-                  <th key={header.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head flex justify-between">
+          <p className="text-lg font-semibold">Users List</p>
+          <div className="flex items-center space-x-5">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span>Filters</span>
+            </button>
+            <Link
+              to="/users/new"
+              className="inline-flex items-center space-x-1 p-3 border border-primary-2 text-primary-2 rounded-[8px] font-medium hover:bg-blue-50"
+            >
+              <AddCircle />
+              <span className="text-sm">Add New User</span>
+            </Link>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-[1100px] w-full text-sm">
+            <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((h) => (
+                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(h.column.columnDef.header, h.getContext())}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

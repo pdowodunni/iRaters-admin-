@@ -1,20 +1,22 @@
 // src/components/TransactionsTable.tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import {
   useReactTable,
   getCoreRowModel,
   type ColumnDef,
   flexRender,
 } from "@tanstack/react-table";
+import type { StatusBadgeType } from "../../types/dashboard-types";
+import StatusBadge from "./status-badge";
+import { Ellipses, FilterLines } from "../../assets/icons";
 
-export interface Transaction {
+export interface Transaction extends StatusBadgeType {
   id: string;
   name: string;
   type: string;
   method: string;
   amount: number;
   date: string;
-  status: "Completed" | "Pending" | "Failed";
 }
 
 const mockData: Transaction[] = [
@@ -25,7 +27,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "success",
   },
   {
     id: "t1",
@@ -34,7 +36,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "failed",
   },
   {
     id: "t1",
@@ -43,7 +45,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "cancelled",
   },
   {
     id: "t1",
@@ -52,7 +54,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "success",
   },
   {
     id: "t1",
@@ -61,7 +63,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "pending",
   },
   {
     id: "t1",
@@ -70,7 +72,7 @@ const mockData: Transaction[] = [
     method: "Bank Transfer",
     amount: 500_000,
     date: "2025-04-30",
-    status: "Completed",
+    status: "success",
   },
 ];
 
@@ -80,11 +82,17 @@ export function TransactionsTable() {
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-125 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-125 mx-auto" />,
-        size: 48,
+        header: () => <input type="checkbox" />,
+        cell: () => <input type="checkbox" />,
       },
-      { accessorKey: "name", header: "User’s Name" },
+      {
+        accessorKey: "name",
+        header: "User’s Name",
+        cell: ({ row }) => {
+          const s = row.original.name;
+          return <p className="font-quicksand-bold">{s}</p>;
+        },
+      },
       { accessorKey: "type", header: "Type" },
       { accessorKey: "method", header: "Payment Method" },
       {
@@ -98,23 +106,18 @@ export function TransactionsTable() {
         header: "Status",
         cell: ({ row }) => {
           const s = row.original.status;
-          const colors = {
-            Completed: "bg-green-100 text-green-800",
-            Pending: "bg-yellow-100 text-yellow-800",
-            Failed: "bg-red-100 text-red-800",
-          } as const;
-          return (
-            <span className={`px-2 py-1 text-xs rounded-full ${colors[s]}`}>
-              {s}
-            </span>
-          );
+          return <StatusBadge status={s} />;
         },
       },
       {
         id: "actions",
-        header: "Action",
-        cell: () => <span className="text-gray-500">⋮</span>,
-        size: 48,
+        header: "",
+        cell: () => (
+          <span className="text-gray-500">
+            <Ellipses />
+          </span>
+        ),
+        size: 9,
       },
     ],
     []
@@ -131,7 +134,15 @@ export function TransactionsTable() {
       <div className="table-wrapper">
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Transactions</p>
-          {/* replace with your Filter & View All */}
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span>Filters</span>
+            </button>
+            <button className="flex items-center text-primary-2 hover:underline">
+              <span>View All</span>
+            </button>
+          </div>
         </div>
 
         <div className="w-full overflow-x-auto">

@@ -7,9 +7,9 @@ export const routes = {
   dashboard: "/dashboard",
   leadershipboard: "/leadershipboard",
   orders: {
-    dashboard: "/orders",
+    dashboard: "/orders/all",
     pending: "/orders/pending",
-    confirmed: "/orders/confirmed",
+    cancelled: "/orders/cancelled",
     failed: "/orders/failed",
     review: (orderId: string) => `/orders/review/${orderId}`,
   },

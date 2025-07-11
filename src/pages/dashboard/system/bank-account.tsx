@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AddCircle, Edit } from "../../../assets/icons";
 
 type BankAccount = {
   bankName: string;
@@ -33,14 +34,17 @@ export default function BankAccountPage() {
     setAccounts(accounts.filter((_, i) => i !== idx));
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-1 bg-white py-6 table-wrapper">
       {/* Page Title */}
-      <h2 className="text-xl font-semibold">Add Company Naira Bank Account</h2>
-
+      <div className="px-6">
+        <p className="text-lg font-semibold m-0 p-0">
+          Add Company Naira Bank Account
+        </p>
+      </div>
       {/* Account Forms */}
       <div className="space-y-6">
         {accounts.map((acct, idx) => (
-          <div key={idx} className="bg-white rounded-xl shadow p-6 relative">
+          <div key={idx} className="p-6 relative">
             {/* Remove */}
             {accounts.length > 1 && (
               <button
@@ -53,10 +57,10 @@ export default function BankAccountPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-gray-700 mb-1">
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
                   Bank Account {idx + 1}
                 </label>
-                <div className="flex items-center bg-gray-100 rounded-lg px-4 py-3">
+                <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
                   <input
                     type="text"
                     placeholder="Select Bank"
@@ -67,14 +71,16 @@ export default function BankAccountPage() {
                     className="flex-1 bg-transparent focus:outline-none"
                   />
                   <button className="p-1 text-gray-600 hover:text-gray-800">
-                    ✎
+                    <Edit />
                   </button>
                 </div>
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-1">Account Name</label>
-                <div className="flex items-center bg-gray-100 rounded-lg px-4 py-3">
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                  Account Name
+                </label>
+                <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
                   <input
                     type="text"
                     placeholder="Enter Account Name"
@@ -85,16 +91,16 @@ export default function BankAccountPage() {
                     className="flex-1 bg-transparent focus:outline-none"
                   />
                   <button className="p-1 text-gray-600 hover:text-gray-800">
-                    ✎
+                    <Edit />
                   </button>
                 </div>
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-1">
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
                   Account Number
                 </label>
-                <div className="flex items-center bg-gray-100 rounded-lg px-4 py-3">
+                <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
                   <input
                     type="text"
                     placeholder="Enter Account Number"
@@ -105,7 +111,7 @@ export default function BankAccountPage() {
                     className="flex-1 bg-transparent focus:outline-none"
                   />
                   <button className="p-1 text-gray-600 hover:text-gray-800">
-                    ✎
+                    <Edit />
                   </button>
                 </div>
               </div>
@@ -138,19 +144,24 @@ export default function BankAccountPage() {
       </div>
 
       {/* Actions */}
-      <div className="flex justify-between items-center">
-        <button
-          onClick={addAccount}
-          className="flex items-center space-x-2 text-blue-600 hover:underline"
-        >
-          <span className="text-xl">+</span>
-          <span>Add Bank Account</span>
-        </button>
+      <div className="flex justify-end items-center px-6">
         <button
           onClick={() => console.log(accounts)}
-          className="bg-blue-600 text-white font-medium rounded-lg px-6 py-3"
+          className="bg-primary-2 text-white font-medium rounded-lg px-10 py-3 disabled:bg-gray-300"
         >
           Save
+        </button>
+      </div>
+
+      <div className="w-full flex justify-center items-center mt-20">
+        <button
+          onClick={addAccount}
+          className="flex items-center space-x-2 text-primary-2 hover:underline"
+        >
+          <span className="text-xl">
+            <AddCircle />
+          </span>
+          <span>Add Bank Account</span>
         </button>
       </div>
     </div>

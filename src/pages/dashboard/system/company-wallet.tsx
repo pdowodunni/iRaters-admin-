@@ -1,5 +1,6 @@
 // src/pages/dashboard/CompanyWallet.tsx
 import { useState } from "react";
+import { AddCircle, Edit } from "../../../assets/icons";
 
 type WalletEntry = {
   asset: string;
@@ -34,14 +35,17 @@ const CompanyWalletPage = () => {
     setWallets(wallets.filter((_, i) => i !== idx));
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-1 bg-white py-6 table-wrapper">
       {/* Page Title */}
-      <h2 className="text-xl font-semibold">Add Company Crypto Wallet</h2>
-
+      <div className="px-6">
+        <p className="text-lg font-semibold m-0 p-0">
+          Add Company Crypto Wallet
+        </p>
+      </div>
       {/* Wallet Forms */}
       <div className="space-y-6">
         {wallets.map((w, idx) => (
-          <div key={idx} className="bg-white rounded-xl shadow p-6 relative">
+          <div key={idx} className="p-6 relative">
             {/* Remove button */}
             {wallets.length > 1 && (
               <button
@@ -55,13 +59,13 @@ const CompanyWalletPage = () => {
             {/* Fields */}
             <div className="space-y-4">
               <div>
-                <label className="block text-gray-700 mb-1">
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
                   Asset {idx + 1}
                 </label>
                 <select
                   value={w.asset}
                   onChange={(e) => updateWallet(idx, "asset", e.target.value)}
-                  className="w-full bg-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full bg-[#F4F6FA] rounded-lg px-4 py-5 focus:outline-none focus:ring-2 focus:ring-primary-2"
                 >
                   <option value="">Select Asset</option>
                   <option value="btc">Bitcoin</option>
@@ -71,11 +75,13 @@ const CompanyWalletPage = () => {
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-1">Network</label>
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                  Network
+                </label>
                 <select
                   value={w.network}
                   onChange={(e) => updateWallet(idx, "network", e.target.value)}
-                  className="w-full bg-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full bg-[#F4F6FA] rounded-lg px-4 py-5 focus:outline-none focus:ring-2 focus:ring-primary-2"
                 >
                   <option value="">Select Network</option>
                   <option value="trc20">TRC20</option>
@@ -84,10 +90,10 @@ const CompanyWalletPage = () => {
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-1">
+                <label className="block text-[16px] font-quicksand-Semibold mb-3">
                   Wallet Address
                 </label>
-                <div className="flex items-center bg-gray-100 rounded-lg px-4 py-3">
+                <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
                   <input
                     type="text"
                     value={w.address}
@@ -98,7 +104,7 @@ const CompanyWalletPage = () => {
                     className="flex-1 bg-transparent focus:outline-none"
                   />
                   <button className="p-1 text-gray-600 hover:text-gray-800">
-                    {/* pencil/edit icon */}✎
+                    <Edit />
                   </button>
                 </div>
               </div>
@@ -110,7 +116,7 @@ const CompanyWalletPage = () => {
                     name={`status-${idx}`}
                     checked={w.status === "active"}
                     onChange={() => updateWallet(idx, "status", "active")}
-                    className="h-4 w-4 text-blue-600"
+                    className="h-4 w-4 text-primary-2"
                   />
                   <span>Active</span>
                 </label>
@@ -120,7 +126,7 @@ const CompanyWalletPage = () => {
                     name={`status-${idx}`}
                     checked={w.status === "inactive"}
                     onChange={() => updateWallet(idx, "status", "inactive")}
-                    className="h-4 w-4 text-blue-600"
+                    className="h-4 w-4 text-primary-2"
                   />
                   <span>Inactive</span>
                 </label>
@@ -131,19 +137,24 @@ const CompanyWalletPage = () => {
       </div>
 
       {/* Add + Save */}
-      <div className="flex justify-between items-center">
-        <button
-          onClick={addWallet}
-          className="flex items-center space-x-2 text-blue-600 hover:underline"
-        >
-          <span className="text-xl">+</span>
-          <span>Add New Wallet Address</span>
-        </button>
+      <div className="flex justify-end items-center px-6">
         <button
           onClick={() => console.log(wallets)}
-          className="bg-blue-600 text-white font-medium rounded-lg px-6 py-3 disabled:bg-gray-300"
+          className="bg-primary-2 text-white font-medium rounded-lg px-10 py-3 disabled:bg-gray-300"
         >
           Save
+        </button>
+      </div>
+
+      <div className="w-full flex justify-center items-center mt-20">
+        <button
+          onClick={addWallet}
+          className="flex items-center space-x-2 text-primary-2 hover:underline"
+        >
+          <span className="text-xl">
+            <AddCircle />
+          </span>
+          <span>Add New Wallet Address</span>
         </button>
       </div>
     </div>

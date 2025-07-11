@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-table";
 import { Menu } from "@headlessui/react";
 import { DownloadCloud, Ellipses, Eye, FilterLines } from "../../assets/icons";
+import StatusBadge from "../../components/shared/status-badge";
 
 type Tx = {
   id: string;
@@ -16,7 +17,7 @@ type Tx = {
   method: string;
   amount: number;
   datetime: string; // ISO
-  status: "Success" | "Pending" | "Failed";
+  status: "success" | "pending" | "failed";
 };
 
 export default function TransactionsPage() {
@@ -30,7 +31,7 @@ export default function TransactionsPage() {
         method: ["Bank Transfer", "Wallet", "Credit Card", "Debit Card"][i % 4],
         amount: [12_000_000, 10_500_000, 9_700_000, 5_600_000][i % 4],
         datetime: "2025-05-31T10:45:00",
-        status: ["Success", "Failed", "Pending"][i % 3] as Tx["status"],
+        status: ["success", "failed", "pending"][i % 3] as Tx["status"],
       })),
     []
   );
@@ -40,11 +41,17 @@ export default function TransactionsPage() {
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        size: 48,
+        header: () => <input type="checkbox" />,
+        cell: () => <input type="checkbox" />,
       },
-      { accessorKey: "name", header: "User’s Name" },
+      {
+        accessorKey: "name",
+        header: "User’s Name",
+        cell: ({ row }) => {
+          const s = row.original.name;
+          return <p className="font-quicksand-bold">{s}</p>;
+        },
+      },
       { accessorKey: "type", header: "Transaction Type" },
       { accessorKey: "method", header: "Method" },
       {
@@ -77,16 +84,7 @@ export default function TransactionsPage() {
         header: "Status",
         cell: ({ row }) => {
           const s = row.original.status;
-          const colors = {
-            Success: "bg-green-100 text-green-800",
-            Pending: "bg-yellow-100 text-yellow-800",
-            Failed: "bg-red-100 text-red-800",
-          } as const;
-          return (
-            <span className={`px-2 py-1 text-xs rounded-full ${colors[s]}`}>
-              {s}
-            </span>
-          );
+          return <StatusBadge status={s} />;
         },
       },
       {
@@ -141,48 +139,58 @@ export default function TransactionsPage() {
 
   // 3. Render
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-semibold">Transactions</h2>
+    <div className="w-full">
+      <div className="table-wrapper">
+        <div className="table-head">
+          <p className="text-lg font-semibold m-0 p-0">Transactions</p>
+          <div className="flex justify-center gap-5 items-center">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <FilterLines />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Filters
+              </span>
+            </button>
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+              <DownloadCloud />
+              <span className="text-[14px] font-quicksand-Semibold">
+                Export
+              </span>
+            </button>
+          </div>
+        </div>
 
-      <div className="bg-white rounded-xl shadow p-4 flex justify-between items-center">
-        <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-          <FilterLines />
-          <span>Filters</span>
-        </button>
-        <button className="flex items-center space-x-1 px-4 py-2 border border-gray-300 rounded hover:bg-gray-50">
-          <DownloadCloud />
-          <span>Export</span>
-        </button>
-      </div>
-
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((h) => (
-                  <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(h.column.columnDef.header, h.getContext())}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="w-full overflow-x-auto">
+          <table className="min-w-[1100px] text-sm w-full">
+            <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((h) => (
+                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                      {flexRender(h.column.columnDef.header, h.getContext())}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="hover:bg-gray-50">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 whitespace-nowrap text-gray-700"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

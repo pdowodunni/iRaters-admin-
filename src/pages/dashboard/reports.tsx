@@ -18,10 +18,30 @@ type Report = {
 export default function ReportsPage() {
   // --- stats for top row
   const stats = [
-    { label: "Total Transactions", value: 7265, change: 11.01 },
-    { label: "New Signups", value: 3671, change: -0.03 },
-    { label: "Active Users", value: 256, change: 15.03 },
-    { label: "Completed Payouts", value: 20, change: 6.08 },
+    {
+      label: "Total Transactions",
+      value: 7265,
+      change: 11.01,
+      bgColor: "bg-[#E8EAFC]",
+    },
+    {
+      label: "New Signups",
+      value: 3671,
+      change: -0.03,
+      bgColor: "bg-[#DEE9FD]",
+    },
+    {
+      label: "Active Users",
+      value: 256,
+      change: 15.03,
+      bgColor: "bg-[#E8EAFC]",
+    },
+    {
+      label: "Completed Payouts",
+      value: 20,
+      change: 6.08,
+      bgColor: "bg-[#DEE9FD]",
+    },
   ];
 
   // --- mock table data
@@ -54,9 +74,8 @@ export default function ReportsPage() {
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        size: 48,
+        header: () => <input type="checkbox" />,
+        cell: () => <input type="checkbox" />,
       },
       {
         accessorKey: "type",
@@ -103,53 +122,71 @@ export default function ReportsPage() {
             label={s.label}
             value={s.value}
             changePercent={s.change}
+            bgColor={s.bgColor}
           />
         ))}
       </div>
 
-      {/* Toolbar */}
-      <div className="flex justify-end items-center space-x-4">
-        <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
-          <FilterLines />
-          <span>Filter</span>
-        </button>
-        <select className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none">
-          <option>7 days</option>
-          <option>14 days</option>
-          <option>30 days</option>
-          <option>90 days</option>
-        </select>
-      </div>
-
       {/* Reports Table */}
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
-        <table className="min-w-max w-full table-auto text-sm">
-          <thead className="bg-gray-50 text-gray-600 font-semibold">
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id}>
-                {hg.headers.map((h) => (
-                  <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                    {flexRender(h.column.columnDef.header, h.getContext())}
-                  </th>
+      <div>
+        <div className="table-wrapper">
+          <div className="table-head">
+            <p className="text-lg font-semibold m-0 p-0">Reports</p>
+            <div className="flex justify-center gap-5 items-center">
+              <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+                <FilterLines />
+                <span className="text-[14px] font-quicksand-Semibold">
+                  Filters
+                </span>
+              </button>
+              <button className="flex items-center hover:bg-gray-50">
+                <span className="text-[14px] font-quicksand-Semibold text-primary-2">
+                  Download All
+                </span>
+              </button>
+
+              <select className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none">
+                <option>7 days</option>
+                <option>14 days</option>
+                <option>30 days</option>
+                <option>90 days</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="min-w-[1100px] text-sm w-full">
+              <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
+                {table.getHeaderGroups().map((hg) => (
+                  <tr key={hg.id}>
+                    {hg.headers.map((h) => (
+                      <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                        {flexRender(h.column.columnDef.header, h.getContext())}
+                      </th>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="px-4 py-3 whitespace-nowrap text-gray-700"
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {table.getRowModel().rows.map((row) => (
+                  <tr key={row.id} className="hover:bg-gray-50">
+                    {row.getVisibleCells().map((cell) => (
+                      <td
+                        key={cell.id}
+                        className="px-4 py-3 whitespace-nowrap text-gray-700"
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                      </td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   );

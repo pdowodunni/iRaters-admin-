@@ -19,6 +19,12 @@ import ReportsPage from "./pages/dashboard/reports";
 import DashboardPage from "./pages/dashboard/hero";
 import LoginForm from "./pages/auth/login";
 import ForgotPasswordForm from "./pages/auth/forgot-password";
+import UserDetailsPage from "./pages/dashboard/user-details";
+import PendingOrdersPage from "./pages/dashboard/order/pending-order";
+import AllOrdersPage from "./pages/dashboard/order/all-order";
+import OrderManagementPage from "./pages/dashboard/order";
+import CancelledOrdersPage from "./pages/dashboard/order/cancelled-order";
+import FailedOrdersPage from "./pages/dashboard/order/failed-order";
 
 const AppRoutes = () => {
   return (
@@ -47,6 +53,10 @@ const AppRoutes = () => {
         <Route path={routes.leadershipboard} element={<Leaderboard />} />
         <Route path={routes.activityTracker} element={<ActivityLogPage />} />
         <Route path={routes.management.user} element={<UserManagementPage />} />
+        <Route
+          path={`/management/user/:userId`}
+          element={<UserDetailsPage />}
+        />
         <Route path={routes.transactions} element={<TransactionsPage />} />
         <Route path={routes.reports} element={<ReportsPage />} />
         <Route element={<System />}>
@@ -66,6 +76,15 @@ const AppRoutes = () => {
           <Route
             path={routes.system.assetManagement}
             element={<AssetManagement />}
+          />
+        </Route>
+        <Route element={<OrderManagementPage />}>
+          <Route path={routes.orders.dashboard} element={<AllOrdersPage />} />
+          <Route path={routes.orders.failed} element={<FailedOrdersPage />} />
+          <Route path={routes.orders.pending} element={<PendingOrdersPage />} />
+          <Route
+            path={routes.orders.cancelled}
+            element={<CancelledOrdersPage />}
           />
         </Route>
       </Route>
