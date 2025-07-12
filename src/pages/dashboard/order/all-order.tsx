@@ -113,7 +113,7 @@ export default function PendingOrdersPage() {
               <Menu.Button className="p-1 hover:bg-gray-100 rounded">
                 <Ellipses />
               </Menu.Button>
-              <Menu.Items className="absolute right-0 mt-2 w-32 bg-white border rounded shadow-lg z-10">
+              <Menu.Items className="absolute right-0 mt-2 w-32 bg-white border-[#D5D5D580] rounded shadow-lg z-10">
                 <Menu.Item>
                   {({ active }) => (
                     <button
@@ -180,8 +180,8 @@ export default function PendingOrdersPage() {
             <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id}>
-                  {hg.headers.map((h) => (
-                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
+                  {hg.headers.map((h, idx) => (
+                    <th key={idx} className="px-4 py-3 whitespace-nowrap">
                       {flexRender(h.column.columnDef.header, h.getContext())}
                     </th>
                   ))}
@@ -191,9 +191,9 @@ export default function PendingOrdersPage() {
             <tbody className="divide-y divide-gray-200">
               {table.getRowModel().rows.map((row) => (
                 <tr key={row.id} className="hover:bg-gray-50">
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getVisibleCells().map((cell, idx) => (
                     <td
-                      key={cell.id}
+                      key={idx}
                       className="px-4 py-3 whitespace-nowrap text-gray-700"
                     >
                       {flexRender(

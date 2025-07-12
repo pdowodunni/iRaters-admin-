@@ -32,10 +32,7 @@ const AppRoutes = () => {
     <Routes>
       {/* Auth Pages */}
       <Route element={<AuthLayout />}>
-        <Route
-          path={routes.login}
-          element={<LoginForm onSubmit={() => {}} />}
-        />
+        <Route path={routes.login} element={<LoginForm />} />
         <Route
           path={routes.forgotPassword}
           element={<ForgotPasswordForm onSubmit={() => {}} />}
@@ -50,7 +47,7 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to={routes.dashboard} replace />} />
+        {/* <Route index element={<Navigate to={routes.dashboard} replace />} /> */}
         <Route path={routes.dashboard} element={<DashboardPage />} />
         <Route path={routes.leadershipboard} element={<Leaderboard />} />
         <Route path={routes.activityTracker} element={<ActivityLogPage />} />

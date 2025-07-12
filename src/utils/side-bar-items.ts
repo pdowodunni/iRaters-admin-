@@ -58,6 +58,12 @@ export const MenuItems: MenuItemsTypes[] = [
     href: routes.management.user,
     badge: "string",
     icon: Briefcase,
+    hasDropDown: [
+      {
+        name: "User",
+        href: routes.management.user,
+      },
+    ],
   },
   {
     name: "Transactions",
@@ -78,15 +84,15 @@ export const MenuItems: MenuItemsTypes[] = [
     icon: Chart,
   },
   {
-    name: "Activity Trackers",
+    name: "Activity Tracker",
     href: routes.activityTracker,
     badge: "string",
     icon: PieChat,
   },
-  {
-    name: "Support Tickets",
-    href: routes.supportTickets,
-    badge: "string",
-    icon: MessageQuestion,
-  },
+  // {
+  //   name: "Support Tickets",
+  //   href: routes.supportTickets,
+  //   badge: "string",
+  //   icon: MessageQuestion,
+  // },
 ];

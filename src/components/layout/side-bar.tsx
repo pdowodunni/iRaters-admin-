@@ -15,12 +15,14 @@ const Sidebar = () => {
     return segments.length ? segments : "";
   }
 
-  const currentPage = useLastPathSegment()[0];
+  let currentPage = useLastPathSegment()[0];
   const subPage = useLastPathSegment()[1] || "";
-  useEffect(() => {
-    console.log("Current Page:", currentPage);
-    console.log(MenuItems);
-  });
+
+  if (!currentPage) currentPage = "dashboard";
+
+  if (currentPage)
+    if (currentPage.toLocaleLowerCase() === "activity-tracker")
+      currentPage = "Activity Tracker";
 
   return (
     <aside className="w-[256px] bg-white h-screen">
@@ -48,6 +50,8 @@ const Sidebar = () => {
                 </span>
               )}
             </NavLink>
+
+            {/* DROPDOWN */}
             <div className="pl-6 pt-2 ">
               {itms.hasDropDown &&
               currentPage.toLocaleLowerCase() === itms.name.toLowerCase() ? (

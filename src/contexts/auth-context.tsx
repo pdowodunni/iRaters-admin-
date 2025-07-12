@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { demoUser } from "../configs/user";
+import { useNavigate } from "react-router-dom";
 import type {
   User,
   AuthContextType,
@@ -11,21 +11,25 @@ export const AuthContext = createContext<AuthContextType | undefined>(
 );
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [user, setUser] = useState<User | null>(demoUser);
+  const [user, setUser] = useState<User | null>(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("irater-user");
+    const storedUser = sessionStorage.getItem("irater-user");
     if (storedUser) setUser(JSON.parse(storedUser));
-  });
+  }, []);
 
   const login = (userData: User) => {
-    localStorage.setItem("irater-user", JSON.stringify(userData));
+    sessionStorage.setItem("irater-user", JSON.stringify(userData));
     setUser(userData);
+    navigate("/");
   };
 
   const logout = () => {
     localStorage.removeItem("irater-user");
     setUser(null);
+    navigate("/auth/login");
   };
 
   return (

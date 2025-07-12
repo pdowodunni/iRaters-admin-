@@ -4,7 +4,7 @@ export const routes = {
   forgotPassword: "/auth/forgot-password",
 
   // DASHBOARD
-  dashboard: "/dashboard",
+  dashboard: "/",
   leadershipboard: "/leadershipboard",
   orders: {
     dashboard: "/orders/all",

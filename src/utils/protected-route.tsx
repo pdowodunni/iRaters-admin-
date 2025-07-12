@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
-  return user ? children : <Navigate to="/login" />;
+  return user ? children : <Navigate to="/auth/login" />;
 };
 
 export default ProtectedRoute;

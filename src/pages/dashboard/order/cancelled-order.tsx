@@ -113,7 +113,7 @@ export default function CancelledOrdersPage() {
               <Menu.Button className="p-1 hover:bg-gray-100 rounded">
                 <Ellipses />
               </Menu.Button>
-              <Menu.Items className="absolute right-0 mt-2 w-32 bg-white border rounded shadow-lg z-10">
+              <Menu.Items className="absolute right-0 mt-2 w-32 bg-white border-[#D5D5D580] rounded shadow-lg z-10">
                 <Menu.Item>
                   {({ active }) => (
                     <button

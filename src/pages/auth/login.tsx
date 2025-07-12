@@ -1,20 +1,38 @@
 import React, { useState } from "react";
 import { Eye, LockIcon, SMS } from "../../assets/icons";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
+import { useAlert } from "../../contexts/alert-context";
 
 interface LoginFormProps {
   onSubmit: (email: string, password: string, remember: boolean) => void;
 }
 
-export default function LoginForm({ onSubmit }: LoginFormProps) {
+export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  const { login } = useAuth();
+  const { show } = useAlert();
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit(email, password, remember);
+    if (email !== "deetester@gmail.com") {
+      setEmail("");
+      setPassword("");
+      show("Invalid Login Credentials!", "error");
+      return;
+    }
+    login({
+      id: "007",
+      name: "Dee Test'er",
+      email: "deetester@gmail.com",
+      token: "jbodiohipw9-30130kopdk30",
+      role: "Super Admin",
+    });
+    show("Loging Successful!", "success");
   };
 
   return (

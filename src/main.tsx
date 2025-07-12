@@ -4,12 +4,15 @@ import "./index.css";
 import App from "./App.tsx";
 import { AuthProvider } from "./contexts/auth-context.tsx";
 import { BrowserRouter } from "react-router-dom";
+import { AlertProvider } from "./contexts/alert-context.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <AlertProvider>
+          <App />
+        </AlertProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>

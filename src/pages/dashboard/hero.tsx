@@ -1,6 +1,8 @@
 import { StatBox } from "../../components/shared/stat-box";
 import { LineChart, type ChartPoint } from "../../components/shared/line-chart";
 import { TransactionsTable } from "../../components/shared/transaction-table";
+import { useState } from "react";
+import { Ellipses } from "../../assets/icons";
 
 export default function DashboardPage() {
   const stats = [
@@ -49,6 +51,25 @@ export default function DashboardPage() {
     },
   ];
 
+  interface Tab {
+    name: "Users" | "Transactions" | "Revenue" | "Market Overview";
+  }
+
+  const tab: Tab[] = [
+    {
+      name: "Users",
+    },
+    {
+      name: "Transactions",
+    },
+    {
+      name: "Revenue",
+    },
+    {
+      name: "Market Overview",
+    },
+  ];
+
   const chartData: ChartPoint[] = [
     { x: "Jan", y: 500 },
     { x: "Feb", y: 450 },
@@ -57,6 +78,10 @@ export default function DashboardPage() {
     { x: "May", y: 650 },
     { x: "Jun", y: 720 },
   ];
+
+  const [currentTab, setCurrentTab] = useState<
+    "Users" | "Transactions" | "Revenue" | "Market Overview"
+  >("Users");
 
   return (
     <div className="space-y-16">
@@ -75,7 +100,37 @@ export default function DashboardPage() {
 
       {/* Line graph */}
       <div className="bg-white rounded-xl shadow p-6">
-        {/* tabs could go here */}
+        <div className="mb-3 flex justify-between items-center">
+          <div className="flex gap-4 text-[#00000066] font-quicksand-bold text-lg">
+            {tab.map((itm, idx) => (
+              <div
+                key={idx}
+                onClick={() => setCurrentTab(itm.name)}
+                className={`${
+                  currentTab === itm.name && "text-primary-2"
+                } cursor-pointer`}
+              >
+                {itm.name}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-4 items-center ">
+            <select
+              name="£"
+              id=""
+              className="bg-[#0000000A] px-3 py-2 rounded-[8px]"
+            >
+              <option value="oneWeek">1 Week</option>
+              <option value="twoWeek">2 Week</option>
+              <option value="threeWeek">3 Week</option>
+            </select>
+
+            <div className="bg-[#0000000A] px-4 py-3 rounded-[8px] backdrop-hue-rotate-90">
+              <Ellipses />
+            </div>
+          </div>
+        </div>
         <LineChart data={chartData} />
       </div>
 
