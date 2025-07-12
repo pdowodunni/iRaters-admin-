@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import DashboardLayout from "./layouts/dashboard-layout";
 import AuthLayout from "./layouts/auth-layout";
 import ProtectedRoute from "./utils/protected-route";
@@ -50,6 +50,7 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
+        <Route index element={<Navigate to={routes.dashboard} replace />} />
         <Route path={routes.dashboard} element={<DashboardPage />} />
         <Route path={routes.leadershipboard} element={<Leaderboard />} />
         <Route path={routes.activityTracker} element={<ActivityLogPage />} />
