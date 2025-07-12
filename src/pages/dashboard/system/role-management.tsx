@@ -5,8 +5,13 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { useMemo } from "react";
-import { DownloadCloud, Edit, FilterLines } from "../../../assets/icons";
+import { useMemo, useState } from "react";
+import {
+  CloseCircle,
+  DownloadCloud,
+  Edit,
+  FilterLines,
+} from "../../../assets/icons";
 
 type Role = {
   id: string;
@@ -64,8 +69,26 @@ export default function RoleManagementPage() {
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" className="scale-150 mx-auto" />,
-        cell: () => <input type="checkbox" className="scale-150 mx-auto" />,
+        header: ({ table }) => (
+          <input
+            type="checkbox"
+            checked={table.getIsAllRowsSelected()}
+            ref={(el) =>
+              el && (el.indeterminate = table.getIsSomeRowsSelected())
+            }
+            onChange={table.getToggleAllRowsSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        cell: ({ row }) => (
+          <input
+            type="checkbox"
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
         size: 48,
       },
       {
@@ -118,6 +141,8 @@ export default function RoleManagementPage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const [assignRole, setAssignRole] = useState<boolean>(false);
+
   // 4. RENDER
   return (
     <div className="w-full">
@@ -131,10 +156,15 @@ export default function RoleManagementPage() {
                 Filters
               </span>
             </button>
-            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+            <button
+              className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50"
+              onClick={() => {
+                setAssignRole(true);
+              }}
+            >
               <DownloadCloud />
               <span className="text-[14px] font-quicksand-Semibold">
-                Export
+                Assign Role
               </span>
             </button>
           </div>
@@ -176,6 +206,71 @@ export default function RoleManagementPage() {
             </tbody>
           </table>
         </div>
+
+        {assignRole && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg w-[600px] p-0 relative">
+              <div className="w-full border-b-1 border-[#EAECF0] flex items-center justify-between mb-4 px-6 py-3">
+                <p className="text-xl font-quicksand-Semibold mb-4">
+                  Assign Role
+                </p>
+                <button onClick={() => setAssignRole(false)}>
+                  <CloseCircle />
+                </button>
+              </div>
+
+              <div className="p-6 relative">
+                {/* Fields */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                      Role Name
+                    </label>
+                    <select className="w-full bg-[#F4F6FA] rounded-lg px-4 py-5 focus:outline-none focus:ring-2 focus:ring-primary-2">
+                      <option value="superAdmin">Super Admin</option>
+                      <option value="admin">Admin</option>
+                      <option value="user">User</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                      Admin Name
+                    </label>
+                    <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
+                      <input
+                        type="text"
+                        placeholder="Abolaji Joseph"
+                        className="flex-1 bg-transparent focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                      Email Address
+                    </label>
+                    <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
+                      <input
+                        type="mail"
+                        placeholder="abolajijo@gmail.com"
+                        className="flex-1 bg-transparent focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <button className="flex items-center space-x-1 py-3 px-5 text-white bg-primary-2 rounded-[8px]">
+                      <span className="text-[14px] font-quicksand-Semibold">
+                        Assign Role
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

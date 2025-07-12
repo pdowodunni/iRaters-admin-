@@ -5,14 +5,16 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import StatusBadge from "../../../components/shared/status-badge";
 import {
+  AddCircle,
   DownloadCloud,
   Edit,
   Ellipses,
   FilterLines,
 } from "../../../assets/icons";
+import { AddAssetForm } from "../../../components/add-assets";
 
 type Asset = {
   id: string;
@@ -146,6 +148,8 @@ const AssetManagement = () => {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const [addAssest, setAddAssest] = useState<boolean>(false);
+
   // 4. RENDER
   return (
     <div className="w-full">
@@ -205,12 +209,27 @@ const AssetManagement = () => {
 
           {/* Add Assets link at bottom */}
           <div className="p-4">
-            <button className="flex items-center space-x-2 text-primary-2 hover:underline">
-              <span className="text-xl">+</span>
+            <button
+              className="flex items-center space-x-2 text-primary-2 hover:underline"
+              onClick={() => setAddAssest(true)}
+            >
+              <span className="text-xl">
+                <AddCircle />
+              </span>
               <span>Add Assets</span>
             </button>
           </div>
         </div>
+        {addAssest && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg w-[600px] p-0 relative">
+              <AddAssetForm
+                onSubmit={() => console.log("Submin")}
+                onCancel={() => setAddAssest(false)}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

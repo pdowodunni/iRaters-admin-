@@ -68,7 +68,7 @@ export default function UserDetailsPage() {
       <div className="grid md:grid-cols-2 gap-6 px-6">
         <div className="bg-[#F4F6FA] rounded-xl p-6 space-y-10">
           <section className="flex flex-col gap-6">
-            <p className="text-[20px] font-quicksand-bold">Basic Information</p>
+            <p className="text-2xl font-quicksand-bold">Basic Information</p>
             <dl className="grid grid-cols-2 gap-y-6">
               <dt className="text-gray-600">Full Name</dt>
               <dd>{user.name}</dd>
@@ -85,7 +85,7 @@ export default function UserDetailsPage() {
             </dl>
           </section>
           <section className="flex flex-col gap-6">
-            <p className="text-[20px] font-quicksand-bold">
+            <p className="text-2xl font-quicksand-bold">
               Verification & Status
             </p>
             <dl className="grid grid-cols-2 gap-y-6">
@@ -120,7 +120,7 @@ export default function UserDetailsPage() {
             </dl>
           </section>
           <section className="flex flex-col gap-6">
-            <p className="text-[20px] font-quicksand-bold">Log In Info</p>
+            <p className="text-2xl font-quicksand-bold">Log In Info</p>
             <dl className="grid grid-cols-2 gap-y-6">
               <dt className="text-gray-600">Last Log In</dt>
               <dd>{fmt(user.lastLogin)}</dd>

@@ -1,5 +1,5 @@
 // src/pages/dashboard/UserManagementPage.tsx
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   useReactTable,
@@ -8,7 +8,13 @@ import {
   flexRender,
 } from "@tanstack/react-table";
 import { Menu } from "@headlessui/react";
-import { Ellipses, Eye, FilterLines, AddCircle } from "../../assets/icons";
+import {
+  Ellipses,
+  Eye,
+  FilterLines,
+  AddCircle,
+  CloseCircle,
+} from "../../assets/icons";
 import StatusBadge from "../../components/shared/status-badge";
 // import { users, UserDetails } from "../../data/users";
 
@@ -180,6 +186,7 @@ export default function UserManagementPage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const [addUser, setAddUser] = useState<boolean>(false);
   return (
     <div className="w-full">
       <div className="table-wrapper">
@@ -190,13 +197,13 @@ export default function UserManagementPage() {
               <FilterLines />
               <span>Filters</span>
             </button>
-            <Link
-              to="/users/new"
+            <button
               className="inline-flex items-center space-x-1 p-3 border border-primary-2 text-primary-2 rounded-[8px] font-medium hover:bg-blue-50"
+              onClick={() => setAddUser(true)}
             >
               <AddCircle />
               <span className="text-sm">Add New User</span>
-            </Link>
+            </button>
           </div>
         </div>
         <div className="overflow-x-auto">
@@ -231,6 +238,46 @@ export default function UserManagementPage() {
             </tbody>
           </table>
         </div>
+        {addUser && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg w-[600px] p-0 relative">
+              <div className="w-full border-b-1 border-[#EAECF0] flex items-center justify-between mb-4 px-6 py-3">
+                <p className="text-xl font-quicksand-Semibold mb-4">
+                  Add New User
+                </p>
+                <button onClick={() => setAddUser(false)} className="">
+                  <CloseCircle />
+                </button>
+              </div>
+
+              <div className="p-6 relative">
+                {/* Fields */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-[16px] font-quicksand-Semibold mb-3">
+                      Email
+                    </label>
+                    <div className="flex items-center bg-[#F4F6FA] rounded-lg px-4 py-5">
+                      <input
+                        type="mail"
+                        placeholder="abolajijo@gmail.com"
+                        className="flex-1 bg-transparent focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <button className="flex items-center space-x-1 py-3 px-5 text-white bg-primary-2 rounded-[8px]">
+                      <span className="text-[14px] font-quicksand-Semibold">
+                        Add User
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

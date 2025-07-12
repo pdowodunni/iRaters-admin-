@@ -14,43 +14,48 @@ import {
   FilterLines,
 } from "../../../assets/icons";
 import StatusBadge from "../../../components/shared/status-badge";
+import {
+  ordersDetails,
+  type OrderDetails,
+} from "../../../types/dashboard-types";
+import { orderedList } from "@tiptap/pm/schema-list";
 
-// 1. Define your order type
-type Order = {
-  id: string;
-  userId: string;
-  orderType: string;
-  fiatAmount: number;
-  cryptoAmount: string;
-  admin: string;
-  date: string; // ISO
-  status: "completed" | "pending" | "cancelled" | "failed";
-};
+// // 1. Define your order type
+// type Order = {
+//   id: string;
+//   userId: string;
+//   orderType: string;
+//   fiatAmount: number;
+//   cryptoAmount: string;
+//   admin: string;
+//   date: string; // ISO
+//   status: "completed" | "pending" | "cancelled" | "failed";
+// };
 
-// 2. Mock data
-const allOrders: Order[] = Array.from({ length: 30 }).map((_, i) => ({
-  id: `ord-${i + 1}`,
-  userId: `usr__8Xf92LpTq${7 + (i % 5)}`,
-  orderType: ["Buy BTC", "Buy USDT", "Buy ETH", "Sell USDT"][i % 4],
-  fiatAmount: 500_000,
-  cryptoAmount: ["0.0012 BTC", "100 USDT", "0.45 ETH", "0.0021 BTC"][i % 4],
-  admin: "Abolaji Joseph",
-  date: "2025-05-31T10:45:00",
-  status: ["completed", "cancelled", "pending", "failed"][
-    i % 4
-  ] as Order["status"],
-}));
+// // 2. Mock data
+// const allOrders: Order[] = Array.from({ length: 30 }).map((_, i) => ({
+//   id: `ord-${i + 1}`,
+//   userId: `usr__8Xf92LpTq${7 + (i % 5)}`,
+//   orderType: ["Buy BTC", "Buy USDT", "Buy ETH", "Sell USDT"][i % 4],
+//   fiatAmount: 500_000,
+//   cryptoAmount: ["0.0012 BTC", "100 USDT", "0.45 ETH", "0.0021 BTC"][i % 4],
+//   admin: "Abolaji Joseph",
+//   date: "2025-05-31T10:45:00",
+//   status: ["completed", "cancelled", "pending", "failed"][
+//     i % 4
+//   ] as Order["status"],
+// }));
 
 export default function CancelledOrdersPage() {
   // 4. Filtered data
   const data = useMemo(() => {
-    let d = allOrders;
+    let d = ordersDetails;
     d = d.filter((o) => o.status === "cancelled");
     return d;
   }, []);
 
   // 5. Column definitions
-  const columns = useMemo<ColumnDef<Order>[]>(
+  const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
       {
         id: "select",
@@ -97,7 +102,8 @@ export default function CancelledOrdersPage() {
         cell: ({ row }) => (
           <div className="flex items-center justify-end space-x-2">
             <Link
-              to={`/orders/${row.original.id}`}
+              to={`/orders/review/${row.original.id}`}
+              state={ordersDetails.find((u) => u.id === row.original.id)}
               className="p-1 hover:bg-gray-100 rounded"
               aria-label="View order"
             >

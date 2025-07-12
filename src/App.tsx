@@ -25,6 +25,7 @@ import AllOrdersPage from "./pages/dashboard/order/all-order";
 import OrderManagementPage from "./pages/dashboard/order";
 import CancelledOrdersPage from "./pages/dashboard/order/cancelled-order";
 import FailedOrdersPage from "./pages/dashboard/order/failed-order";
+import OrderReviewPage from "./pages/dashboard/order-details";
 
 const AppRoutes = () => {
   return (
@@ -87,6 +88,8 @@ const AppRoutes = () => {
             element={<CancelledOrdersPage />}
           />
         </Route>
+
+        <Route path={`/orders/review/:orderId`} element={<OrderReviewPage />} />
       </Route>
 
       {/* Fallback */}

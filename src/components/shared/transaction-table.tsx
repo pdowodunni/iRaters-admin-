@@ -9,6 +9,8 @@ import {
 import type { StatusBadgeType } from "../../types/dashboard-types";
 import StatusBadge from "./status-badge";
 import { Ellipses, FilterLines } from "../../assets/icons";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../configs/route";
 
 export interface Transaction extends StatusBadgeType {
   id: string;
@@ -129,6 +131,8 @@ export function TransactionsTable() {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const navigate = useNavigate();
+
   return (
     <div className="w-full">
       <div className="table-wrapper">
@@ -139,7 +143,12 @@ export function TransactionsTable() {
               <FilterLines />
               <span>Filters</span>
             </button>
-            <button className="flex items-center text-primary-2 hover:underline">
+            <button
+              className="flex items-center text-primary-2 hover:underline"
+              onClick={() => {
+                navigate(routes.transactions);
+              }}
+            >
               <span>View All</span>
             </button>
           </div>

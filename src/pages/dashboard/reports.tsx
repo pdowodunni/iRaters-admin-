@@ -74,8 +74,27 @@ export default function ReportsPage() {
     () => [
       {
         id: "select",
-        header: () => <input type="checkbox" />,
-        cell: () => <input type="checkbox" />,
+        header: ({ table }) => (
+          <input
+            type="checkbox"
+            checked={table.getIsAllRowsSelected()}
+            ref={(el) =>
+              el && (el.indeterminate = table.getIsSomeRowsSelected())
+            }
+            onChange={table.getToggleAllRowsSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        cell: ({ row }) => (
+          <input
+            type="checkbox"
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        size: 48,
       },
       {
         accessorKey: "type",
