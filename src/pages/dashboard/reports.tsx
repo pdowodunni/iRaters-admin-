@@ -1,12 +1,14 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   useReactTable,
   getCoreRowModel,
+  getSortedRowModel,
   type ColumnDef,
+  type SortingState,
   flexRender,
 } from "@tanstack/react-table";
 import { StatBox } from "../../components/shared/stat-box";
-import { DocumentDownload, FilterLines } from "../../assets/icons";
+import { ArrowDown, DocumentDownload, FilterLines } from "../../assets/icons";
 
 type Report = {
   id: string;
@@ -125,10 +127,16 @@ export default function ReportsPage() {
     []
   );
 
+  const [sorting, setSorting] = useState<SortingState>([]);
+
   const table = useReactTable({
     data,
     columns,
+    state: { sorting },
+    onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    enableSorting: true,
   });
 
   return (
@@ -178,11 +186,31 @@ export default function ReportsPage() {
               <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
                 {table.getHeaderGroups().map((hg) => (
                   <tr key={hg.id}>
-                    {hg.headers.map((h) => (
-                      <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                        {flexRender(h.column.columnDef.header, h.getContext())}
-                      </th>
-                    ))}
+                    {hg.headers.map((header) => {
+                      const canSort = header.column.getCanSort();
+                      const sortDir = header.column.getIsSorted();
+                      return (
+                        <th
+                          key={header.id}
+                          className={`px-4 py-3 whitespace-nowrap ${
+                            canSort ? "cursor-pointer select-none" : ""
+                          }`}
+                          onClick={
+                            canSort
+                              ? header.column.getToggleSortingHandler()
+                              : undefined
+                          }
+                        >
+                          <div className="flex items-center gap-2">
+                            {flexRender(
+                              header.column.columnDef.header,
+                              header.getContext()
+                            )}
+                            {canSort && <ArrowDown />}
+                          </div>
+                        </th>
+                      );
+                    })}
                   </tr>
                 ))}
               </thead>

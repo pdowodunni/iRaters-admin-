@@ -1,49 +1,26 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { Menu } from "@headlessui/react";
 import {
   useReactTable,
   getCoreRowModel,
+  getSortedRowModel,
   type ColumnDef,
+  type SortingState,
   flexRender,
 } from "@tanstack/react-table";
-import { Menu } from "@headlessui/react";
-import {
-  DownloadCloud,
-  Ellipses,
-  Eye,
-  FilterLines,
-} from "../../../assets/icons";
 import StatusBadge from "../../../components/shared/status-badge";
 import {
   ordersDetails,
   type OrderDetails,
 } from "../../../types/dashboard-types";
-
-// // 1. Define your order type
-// type Order = {
-//   id: string;
-//   userId: string;
-//   orderType: string;
-//   fiatAmount: number;
-//   cryptoAmount: string;
-//   admin: string;
-//   date: string; // ISO
-//   status: "completed" | "pending" | "cancelled" | "failed";
-// };
-
-// // 2. Mock data
-// const allOrders: Order[] = Array.from({ length: 30 }).map((_, i) => ({
-//   id: `ord-${i + 1}`,
-//   userId: `usr__8Xf92LpTq${7 + (i % 5)}`,
-//   orderType: ["Buy BTC", "Buy USDT", "Buy ETH", "Sell USDT"][i % 4],
-//   fiatAmount: 500_000,
-//   cryptoAmount: ["0.0012 BTC", "100 USDT", "0.45 ETH", "0.0021 BTC"][i % 4],
-//   admin: "Abolaji Joseph",
-//   date: "2025-05-31T10:45:00",
-//   status: ["completed", "cancelled", "pending", "failed"][
-//     i % 4
-//   ] as Order["status"],
-// }));
+import {
+  ArrowDown,
+  DownloadCloud,
+  Ellipses,
+  Eye,
+  FilterLines,
+} from "../../../assets/icons";
 
 export default function FailedOrdersPage() {
   // 4. Filtered data
@@ -135,10 +112,16 @@ export default function FailedOrdersPage() {
     []
   );
 
+  const [sorting, setSorting] = useState<SortingState>([]);
+
   const table = useReactTable({
     data,
     columns,
+    state: { sorting },
+    onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    enableSorting: true,
   });
 
   return (
@@ -167,11 +150,31 @@ export default function FailedOrdersPage() {
             <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id}>
-                  {hg.headers.map((h) => (
-                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                      {flexRender(h.column.columnDef.header, h.getContext())}
-                    </th>
-                  ))}
+                  {hg.headers.map((header) => {
+                    const canSort = header.column.getCanSort();
+                    const sortDir = header.column.getIsSorted(); // 'asc' | 'desc' | false
+                    return (
+                      <th
+                        key={header.id}
+                        className={`px-4 py-3 whitespace-nowrap ${
+                          canSort ? "cursor-pointer select-none" : ""
+                        }`}
+                        onClick={
+                          canSort
+                            ? header.column.getToggleSortingHandler()
+                            : undefined
+                        }
+                      >
+                        <div className="flex items-center gap-2">
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                          {canSort && <ArrowDown />}
+                        </div>
+                      </th>
+                    );
+                  })}
                 </tr>
               ))}
             </thead>

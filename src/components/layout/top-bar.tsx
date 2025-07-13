@@ -1,13 +1,30 @@
+import { useLocation } from "react-router-dom";
 import { Refresh, Search } from "../../assets/icons";
 import { useAuth } from "../../hooks/useAuth";
+import { MenuItems } from "../../utils/side-bar-items";
 
 const TopBar = () => {
   const { user } = useAuth();
 
+  function useLastPathSegment() {
+    const { pathname } = useLocation();
+    const segments = pathname.split("/").filter(Boolean);
+    return segments.length ? segments : "";
+  }
+
+  let currentPage = useLastPathSegment()[0];
+  const subPage = useLastPathSegment()[1] || "";
+
+  if (!currentPage) currentPage = "dashboard";
+
+  if (currentPage)
+    if (currentPage.toLocaleLowerCase() === "activity-tracker")
+      currentPage = "Activity Tracker";
+
   return (
     <header className="sticky top-0 bg-white z-10 flex justify-between items-center px-10 h-[80px]">
       <span>
-        <p className="font-quicksand-bold text-2xl">Leaderboard</p>
+        <p className="font-quicksand-bold text-2xl capitalize">{currentPage}</p>
       </span>
       <div className="flex items-center space-x-8">
         <div className="w-[350px] h-[48px] relative">

@@ -1,9 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   useReactTable,
   getCoreRowModel,
+  getSortedRowModel,
   type ColumnDef,
+  type SortingState,
   flexRender,
 } from "@tanstack/react-table";
 import { Menu } from "@headlessui/react";
@@ -12,13 +14,13 @@ import {
   Ellipses,
   Eye,
   FilterLines,
+  ArrowDown,
 } from "../../../assets/icons";
 import StatusBadge from "../../../components/shared/status-badge";
 import {
   ordersDetails,
   type OrderDetails,
 } from "../../../types/dashboard-types";
-import { orderedList } from "@tiptap/pm/schema-list";
 
 // // 1. Define your order type
 // type Order = {
@@ -136,10 +138,16 @@ export default function CancelledOrdersPage() {
     []
   );
 
+  const [sorting, setSorting] = useState<SortingState>([]);
+
   const table = useReactTable({
     data,
     columns,
+    state: { sorting },
+    onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    enableSorting: true,
   });
 
   return (
@@ -168,11 +176,31 @@ export default function CancelledOrdersPage() {
             <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id}>
-                  {hg.headers.map((h) => (
-                    <th key={h.id} className="px-4 py-3 whitespace-nowrap">
-                      {flexRender(h.column.columnDef.header, h.getContext())}
-                    </th>
-                  ))}
+                  {hg.headers.map((header) => {
+                    const canSort = header.column.getCanSort();
+                    const sortDir = header.column.getIsSorted(); // 'asc' | 'desc' | false
+                    return (
+                      <th
+                        key={header.id}
+                        className={`px-4 py-3 whitespace-nowrap ${
+                          canSort ? "cursor-pointer select-none" : ""
+                        }`}
+                        onClick={
+                          canSort
+                            ? header.column.getToggleSortingHandler()
+                            : undefined
+                        }
+                      >
+                        <div className="flex items-center gap-2">
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                          {canSort && <ArrowDown />}
+                        </div>
+                      </th>
+                    );
+                  })}
                 </tr>
               ))}
             </thead>
