@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { Notification, Refresh, Search } from "../../assets/icons";
+import { Notification, Refresh, Search, User } from "../../assets/icons";
 import { useAuth } from "../../hooks/useAuth";
 import NotificationsPanel, {
   type NotificationItem,
@@ -124,12 +124,8 @@ const TopBar = () => {
           </div>
 
           {/* PROFILE IMAGE CONTAINER */}
-          <div>
-            <img
-              src="https://i.pravatar.cc/40"
-              alt="Profile"
-              className="w-10 h-10 rounded-full"
-            />
+          <div className="flex justify-center items-center w-[48px] aspect-square bg-[#EEF1FF] rounded-full">
+            <User />
           </div>
         </div>
       </div>

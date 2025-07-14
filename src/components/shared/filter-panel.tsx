@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, type Dispatch, type SetStateAction } from "react";
 import { X } from "lucide-react";
+import { CloseCircle } from "../../assets/icons";
 
 export type FilterField =
   | {
@@ -27,6 +28,7 @@ export interface FilterValues {
 export interface FilterPanelProps {
   fields: FilterField[];
   initial?: FilterValues;
+  setShowFilter: Dispatch<SetStateAction<boolean>>;
   onApply: (values: FilterValues) => void;
   onResetAll?: () => void;
 }
@@ -34,6 +36,8 @@ export interface FilterPanelProps {
 export default function FilterPanel({
   fields,
   initial = {},
+  setShowFilter,
+
   onApply,
   onResetAll,
 }: FilterPanelProps) {
@@ -57,6 +61,9 @@ export default function FilterPanel({
         <div>
           <p className="font-semibold">Filter</p>
         </div>
+        <button onClick={() => setShowFilter(false)}>
+          <CloseCircle />
+        </button>
       </div>
       <div className="p-4">
         {fields.map((f) => (

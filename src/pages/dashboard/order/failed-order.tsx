@@ -23,14 +23,12 @@ import {
 } from "../../../assets/icons";
 
 export default function FailedOrdersPage() {
-  // 4. Filtered data
   const data = useMemo(() => {
     let d = ordersDetails;
     d = d.filter((o) => o.status === "failed");
     return d;
   }, []);
 
-  // 5. Column definitions
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
       {
@@ -165,7 +163,7 @@ export default function FailedOrdersPage() {
                             : undefined
                         }
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex font-quicksand-bold text-[15px] items-center gap-2">
                           {flexRender(
                             header.column.columnDef.header,
                             header.getContext()

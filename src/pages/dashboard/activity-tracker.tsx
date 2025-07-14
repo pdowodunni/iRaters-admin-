@@ -8,6 +8,7 @@ import {
   type SortingState,
   flexRender,
 } from "@tanstack/react-table";
+
 import {
   Eye,
   FilterLines,
@@ -19,7 +20,7 @@ type Activity = {
   id: string;
   adminEmail: string;
   action: string;
-  timestamp: string; // ISO
+  timestamp: string;
   transactionId?: string;
   device?: string;
   ipAddress?: string;
@@ -48,6 +49,7 @@ export default function ActivityLogPage() {
 
   // 2) table selection state (same as before)
   const [rowSelection, setRowSelection] = useState({});
+
   const columns = useMemo<ColumnDef<Activity>[]>(
     () => [
       {
@@ -138,7 +140,6 @@ export default function ActivityLogPage() {
     enableSorting: true,
   });
 
-  // 3) modal state
   const [openId, setOpenId] = useState<string | null>(null);
   const openDetails = (id: string) => setOpenId(id);
   const closeDetails = () => setOpenId(null);
@@ -166,7 +167,7 @@ export default function ActivityLogPage() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted();
+                    // const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}

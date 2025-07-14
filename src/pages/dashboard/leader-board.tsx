@@ -133,7 +133,7 @@ const Leaderboard = () => {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted(); // 'asc' | 'desc' | false
+                    const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}
@@ -146,7 +146,7 @@ const Leaderboard = () => {
                             : undefined
                         }
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex font-quicksand-bold text-[15px] items-center gap-2">
                           {flexRender(
                             header.column.columnDef.header,
                             header.getContext()

@@ -48,7 +48,6 @@ const filterFields: FilterField[] = [
   { key: "date", label: "Date Range", type: "dateRange" },
 ];
 
-// Randomized mock data for TransactionsTable
 export const mockData: Transaction[] = [
   {
     id: "tx-1",
@@ -145,13 +144,11 @@ export const mockData: Transaction[] = [
 export function TransactionsTable() {
   const navigate = useNavigate();
 
-  // 1. Sorting state
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const [filters, setFilters] = useState<Record<string, any>>({});
   const [showFilter, setShowFilter] = useState(false);
 
-  // 2. Data & columns
   const rawData = useMemo(() => mockData, []);
   const data = useMemo(() => {
     return rawData.filter((row) => {
@@ -237,7 +234,6 @@ export function TransactionsTable() {
     []
   );
 
-  // 3. Create table instance
   const table = useReactTable({
     data,
     columns,
@@ -251,12 +247,11 @@ export function TransactionsTable() {
   return (
     <div className="w-full">
       <div className="table-wrapper">
-        {/* Table Head */}
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Transactions</p>
           <div className="flex justify-center gap-5 items-center">
             <button
-              className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"
+              className="flex items-center cursor-pointer space-x-1 text-gray-600 hover:text-gray-800"
               onClick={() => {
                 setShowFilter((v) => !v);
               }}
@@ -274,6 +269,7 @@ export function TransactionsTable() {
           {showFilter && (
             <FilterPanel
               fields={filterFields}
+              setShowFilter={setShowFilter}
               initial={filters}
               onApply={(vals) => {
                 setFilters(vals);
@@ -284,7 +280,6 @@ export function TransactionsTable() {
           )}
         </div>
 
-        {/* Table */}
         <div className="w-full overflow-x-auto">
           <table className="min-w-[1100px] text-sm">
             <thead className="bg-gray-100 text-left text-gray-600 font-semibold">
@@ -292,7 +287,7 @@ export function TransactionsTable() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted(); // 'asc' | 'desc' | false
+                    // const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}

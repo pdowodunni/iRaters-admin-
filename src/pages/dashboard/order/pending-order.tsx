@@ -165,7 +165,7 @@ export default function PendingOrdersPage() {
                             : undefined
                         }
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex font-quicksand-bold text-[15px] items-center gap-2">
                           {flexRender(
                             header.column.columnDef.header,
                             header.getContext()

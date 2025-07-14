@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   useReactTable,
@@ -17,6 +17,8 @@ import {
   FilterLines,
 } from "../../assets/icons";
 import StatusBadge from "../../components/shared/status-badge";
+import type { FilterField } from "../../components/shared/filter-panel";
+import FilterPanel from "../../components/shared/filter-panel";
 
 type Tx = {
   id: string;
@@ -24,27 +26,67 @@ type Tx = {
   type: string;
   method: string;
   amount: number;
-  datetime: string; // ISO
+  date: string; // ISO
   status: "success" | "pending" | "failed";
 };
 
 export default function TransactionsPage() {
-  // 1. Mock data
-  const data = useMemo<Tx[]>(
+  const filterFields: FilterField[] = [
+    {
+      key: "method",
+      label: "Transaction Type",
+      type: "select",
+      options: ["Buy Crypto", "Sell Crypto", "Wallet Top-up"],
+    },
+    {
+      key: "method",
+      label: "Payment Method",
+      type: "select",
+      options: ["Bank Transfer", "Wallet", "Credit Card", "Debit Card"],
+    },
+    {
+      key: "status",
+      label: "Status",
+      type: "select",
+      options: ["success", "pending", "failed", "cancelled"],
+    },
+    { key: "date", label: "Date Range", type: "dateRange" },
+  ];
+
+  const mockData = useMemo<Tx[]>(
     () =>
       Array.from({ length: 20 }).map((_, i) => ({
         id: `tx-${i + 1}`,
         name: "Jemimah Darlington",
         type: ["Buy BTC", "Buy ETH", "Buy USDT", "Sell USDT"][i % 4],
-        method: ["Bank Transfer", "Wallet", "Credit Card", "Debit Card"][i % 4],
+        method: ["Buy Crypto", "Sell Crypto", "Wallet Top-up"][i % 3],
         amount: [12_000_000, 10_500_000, 9_700_000, 5_600_000][i % 4],
-        datetime: "2025-05-31T10:45:00",
+        date: "2025-05-31",
         status: ["success", "failed", "pending"][i % 3] as Tx["status"],
       })),
     []
   );
 
-  // 2. Columns
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+  const rawData = useMemo(() => mockData, []);
+  const data = useMemo(() => {
+    return rawData.filter((row) => {
+      if (filters.type && row.type !== filters.type) return false;
+      if (filters.method && row.method !== filters.method) return false;
+      if (filters.status && row.status !== filters.status) return false;
+      if (filters.date) {
+        const d = row.date;
+        const from = filters.date.from || "0000-01-01";
+        const to = filters.date.to || "9999-12-31";
+        if (d < from || d > to) return false;
+      }
+      return true;
+    });
+  }, [rawData, filters]);
+
   const columns = useMemo<ColumnDef<Tx>[]>(
     () => [
       {
@@ -69,22 +111,20 @@ export default function TransactionsPage() {
           `₦${Number(getValue<number>()).toLocaleString()}`,
       },
       {
-        accessorKey: "datetime",
-        header: "Date & Time",
+        accessorKey: "date",
+        header: "Date",
         cell: ({ getValue }) => {
           const d = new Date(getValue<string>());
-          return (
-            d.toLocaleDateString(undefined, {
-              day: "2-digit",
-              month: "2-digit",
-              year: "numeric",
-            }) +
-            " " +
-            d.toLocaleTimeString(undefined, {
-              hour: "2-digit",
-              minute: "2-digit",
-            })
-          );
+          return d.toLocaleDateString(undefined, {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          });
+          // " " +
+          // d.toLocaleTimeString(undefined, {
+          //   hour: "2-digit",
+          //   minute: "2-digit",
+          // })
         },
       },
       {
@@ -139,8 +179,6 @@ export default function TransactionsPage() {
     []
   );
 
-  const [sorting, setSorting] = useState<SortingState>([]);
-
   const table = useReactTable({
     data,
     columns,
@@ -151,14 +189,18 @@ export default function TransactionsPage() {
     enableSorting: true,
   });
 
-  // 3. Render
   return (
     <div className="w-full">
       <div className="table-wrapper">
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Transactions</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button
+              className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"
+              onClick={() => {
+                setShowFilter((v) => !v);
+              }}
+            >
               <FilterLines />
               <span className="text-[14px] font-quicksand-Semibold">
                 Filters
@@ -171,6 +213,18 @@ export default function TransactionsPage() {
               </span>
             </button>
           </div>
+          {showFilter && (
+            <FilterPanel
+              fields={filterFields}
+              setShowFilter={setShowFilter}
+              initial={filters}
+              onApply={(vals) => {
+                setFilters(vals);
+                setShowFilter(false);
+              }}
+              onResetAll={() => setFilters({})}
+            />
+          )}
         </div>
 
         <div className="w-full overflow-x-auto">
@@ -180,7 +234,7 @@ export default function TransactionsPage() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted();
+                    // const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}
@@ -193,7 +247,7 @@ export default function TransactionsPage() {
                             : undefined
                         }
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex font-quicksand-bold text-[15px] items-center gap-2">
                           {flexRender(
                             header.column.columnDef.header,
                             header.getContext()

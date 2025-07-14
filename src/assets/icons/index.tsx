@@ -1303,6 +1303,29 @@ export const MessageText = ({ color = "#F4F6FA" }: { color?: string }) => {
   );
 };
 
+export const User = ({ color = "black" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="36px"
+      height="36px"
+      viewBox="0 0 24 24"
+      fill="none"
+    >
+      <circle cx="12" cy="6" r="4" stroke={color} stroke-width="1.5" />
+      <ellipse
+        opacity="0.5"
+        cx="12"
+        cy="17"
+        rx="7"
+        ry="4"
+        stroke={color}
+        stroke-width="1.5"
+      />
+    </svg>
+  );
+};
+
 export const CheveronDown = ({ color = "#F4F6FA" }: { color?: string }) => {
   return (
     <svg
