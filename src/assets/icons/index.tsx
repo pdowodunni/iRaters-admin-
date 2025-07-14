@@ -1233,6 +1233,76 @@ export const Graph = ({ color = "#2C2C2C" }: { color?: string }) => {
   );
 };
 
+export const Notification = ({ color = "#292D32" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="30"
+      height="30"
+      viewBox="0 0 30 30"
+      fill="none"
+    >
+      <path
+        d="M15.024 4.01611C11.0244 4.01611 7.77397 7.26653 7.77397 11.2661V14.7582C7.77397 15.4953 7.4598 16.619 7.08522 17.2474L5.69563 19.5553C4.83772 20.9811 5.4298 22.564 7.00063 23.0957C12.2086 24.8357 17.8273 24.8357 23.0352 23.0957C24.4973 22.6124 25.1377 20.8844 24.3402 19.5553L22.9506 17.2474C22.5881 16.619 22.274 15.4953 22.274 14.7582V11.2661C22.274 7.27861 19.0115 4.01611 15.024 4.01611Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      />
+      <path
+        d="M17.2599 4.36668C16.8853 4.25793 16.4986 4.17334 16.0999 4.12501C14.9399 3.98001 13.8282 4.06459 12.7891 4.36668C13.1395 3.47251 14.0095 2.84418 15.0245 2.84418C16.0395 2.84418 16.9095 3.47251 17.2599 4.36668Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M18.6484 23.5309C18.6484 25.5246 17.0172 27.1559 15.0234 27.1559C14.0326 27.1559 13.1143 26.7451 12.4618 26.0926C11.8093 25.4401 11.3984 24.5217 11.3984 23.5309"
+        stroke={color}
+        stroke-width="2"
+        stroke-miterlimit="10"
+      />
+    </svg>
+  );
+};
+
+export const MessageText = ({ color = "#F4F6FA" }: { color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="15"
+      height="15"
+      viewBox="0 0 15 15"
+      fill="none"
+    >
+      <path
+        d="M9.77524 1.81375H5.22622C2.95171 1.81375 1.81445 2.95101 1.81445 5.22552V12.6177C1.81445 12.9304 2.07034 13.1863 2.38308 13.1863H9.77524C12.0497 13.1863 13.187 12.049 13.187 9.77454V5.22552C13.187 2.95101 12.0497 1.81375 9.77524 1.81375Z"
+        stroke={color}
+        stroke-width="0.852941"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M4.65723 6.07843H10.3435"
+        stroke={color}
+        stroke-width="0.852941"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M4.65723 8.92157H8.63762"
+        stroke={color}
+        stroke-width="0.852941"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
 export const CheveronDown = ({ color = "#F4F6FA" }: { color?: string }) => {
   return (
     <svg

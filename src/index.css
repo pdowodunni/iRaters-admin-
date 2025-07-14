@@ -106,7 +106,7 @@ body {
 }
 
 .table-wrapper .table-head {
-  @apply p-5 flex justify-between items-center w-full;
+  @apply p-5 flex justify-between relative items-center w-full;
 }
 
 .table-wrapper input[type="checkbox"] {

@@ -14,6 +14,8 @@ import { Ellipses, FilterLines, ArrowDown } from "../../assets/icons";
 import StatusBadge from "./status-badge";
 import type { StatusBadgeType } from "../../types/dashboard-types";
 import { routes } from "../../configs/route";
+import type { FilterField } from "./filter-panel";
+import FilterPanel from "./filter-panel";
 
 export interface Transaction extends StatusBadgeType {
   id: string;
@@ -23,6 +25,28 @@ export interface Transaction extends StatusBadgeType {
   amount: number;
   date: string;
 }
+
+const filterFields: FilterField[] = [
+  {
+    key: "type",
+    label: "Transaction Type",
+    type: "select",
+    options: ["Buy Crypto", "Sell Crypto", "Wallet Top-up"],
+  },
+  {
+    key: "method",
+    label: "Payment Method",
+    type: "select",
+    options: ["Bank Transfer", "Wallet", "Credit Card", "Debit Card"],
+  },
+  {
+    key: "status",
+    label: "Status",
+    type: "select",
+    options: ["success", "pending", "failed", "cancelled"],
+  },
+  { key: "date", label: "Date Range", type: "dateRange" },
+];
 
 // Randomized mock data for TransactionsTable
 export const mockData: Transaction[] = [
@@ -124,8 +148,26 @@ export function TransactionsTable() {
   // 1. Sorting state
   const [sorting, setSorting] = useState<SortingState>([]);
 
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
   // 2. Data & columns
-  const data = useMemo(() => mockData, []);
+  const rawData = useMemo(() => mockData, []);
+  const data = useMemo(() => {
+    return rawData.filter((row) => {
+      if (filters.type && row.type !== filters.type) return false;
+      if (filters.method && row.method !== filters.method) return false;
+      if (filters.status && row.status !== filters.status) return false;
+      if (filters.date) {
+        const d = row.date;
+        const from = filters.date.from || "0000-01-01";
+        const to = filters.date.to || "9999-12-31";
+        if (d < from || d > to) return false;
+      }
+      return true;
+    });
+  }, [rawData, filters]);
+
   const columns = useMemo<ColumnDef<Transaction>[]>(
     () => [
       {
@@ -213,7 +255,12 @@ export function TransactionsTable() {
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Transactions</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button
+              className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"
+              onClick={() => {
+                setShowFilter((v) => !v);
+              }}
+            >
               <FilterLines />
               <span>Filters</span>
             </button>
@@ -224,6 +271,17 @@ export function TransactionsTable() {
               <span>View All</span>
             </button>
           </div>
+          {showFilter && (
+            <FilterPanel
+              fields={filterFields}
+              initial={filters}
+              onApply={(vals) => {
+                setFilters(vals);
+                setShowFilter(false);
+              }}
+              onResetAll={() => setFilters({})}
+            />
+          )}
         </div>
 
         {/* Table */}
