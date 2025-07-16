@@ -1326,6 +1326,15 @@ export const User = ({ color = "black" }: { color?: string }) => {
   );
 };
 
+export const StatTrend = ({ color = "#2C2C2C" }: { color?: string }) => {
+  return (
+<svg width="23" height="15" viewBox="0 0 23 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22.106 0.368787C22.4546 0.703453 22.4659 1.25736 22.1312 1.60597L16.2512 7.73097C16.0862 7.90284 15.8583 8 15.62 8C15.3817 8 15.1538 7.90284 14.9888 7.73097L11.42 4.01348L7.19087 8.41883L10.204 11.3114L0.5 14.125L2.91534 4.31432L5.92844 7.2069L10.7888 2.14404C10.9538 1.97216 11.1817 1.875 11.42 1.875C11.6583 1.875 11.8862 1.97216 12.0512 2.14404L15.62 5.86152L20.8688 0.394036C21.2035 0.0454259 21.7574 0.0341218 22.106 0.368787Z" fill={color}/>
+</svg>
+
+  );
+};
+
 export const CheveronDown = ({ color = "#F4F6FA" }: { color?: string }) => {
   return (
     <svg

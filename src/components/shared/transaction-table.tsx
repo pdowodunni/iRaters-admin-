@@ -167,12 +167,33 @@ export function TransactionsTable() {
 
   const columns = useMemo<ColumnDef<Transaction>[]>(
     () => [
-      {
-        id: "select",
-        header: () => <input type="checkbox" />,
-        cell: () => <input type="checkbox" />,
-        enableSorting: false,
-      },
+{
+  id: "select",
+  header: ({ table }) => (
+    <input
+      type="checkbox"
+      checked={table.getIsAllRowsSelected()}
+      ref={(el) => {
+        if (el) {
+          el.indeterminate = table.getIsSomeRowsSelected();
+        }
+      }}
+      onChange={table.getToggleAllRowsSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  cell: ({ row }) => (
+    <input
+      type="checkbox"
+      checked={row.getIsSelected()}
+      disabled={!row.getCanSelect()}
+      onChange={row.getToggleSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  size: 48,
+},
+
       {
         accessorKey: "name",
         header: "User’s Name",

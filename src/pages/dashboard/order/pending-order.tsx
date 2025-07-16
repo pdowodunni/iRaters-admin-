@@ -33,11 +33,32 @@ export default function PendingOrdersPage() {
   // 5. Column definitions
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
-      {
-        id: "select",
-        header: () => <input type="checkbox" />,
-        cell: () => <input type="checkbox" />,
-      },
+{
+  id: "select",
+  header: ({ table }) => (
+    <input
+      type="checkbox"
+      checked={table.getIsAllRowsSelected()}
+      ref={(el) => {
+        if (el) {
+          el.indeterminate = table.getIsSomeRowsSelected();
+        }
+      }}
+      onChange={table.getToggleAllRowsSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  cell: ({ row }) => (
+    <input
+      type="checkbox"
+      checked={row.getIsSelected()}
+      disabled={!row.getCanSelect()}
+      onChange={row.getToggleSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  size: 48,
+},
       { accessorKey: "userId", header: "User ID" },
       { accessorKey: "orderType", header: "Order Type" },
       {

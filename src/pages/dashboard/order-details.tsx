@@ -14,7 +14,6 @@ export default function OrderReviewPage() {
   const order = location.state as OrderDetails;
 
   if (!order) {
-    // no state passed—redirect back
     navigate(-1);
     return null;
   }
@@ -32,10 +31,9 @@ export default function OrderReviewPage() {
     );
   };
 
-  // Tiptap editor
+
   const editor = useEditor({ extensions: [StarterKit], content: "" });
 
-  // Dropzone
   const [files, setFiles] = useState<File[]>([]);
   const onDrop = useCallback((accepted: File[]) => setFiles(accepted), []);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -45,7 +43,7 @@ export default function OrderReviewPage() {
   });
 
   return (
-    <div className="space-y-10 w-full table-wrapper py-6">
+    <div className="space-y-10 w-full table-wrapper">
       <div className="flex justify-between items-center px-12 py-6 border-b-[2px] border-[#EAECF0]">
         <div>
           <p className="text-3xl font-quicksand-Semibold">{order?.title}</p>
@@ -128,35 +126,38 @@ export default function OrderReviewPage() {
         </p>
         <div className="border border-gray-200 rounded-lg p-2">
           <RichTextToolbar
-            onToggleBold={() => editor.chain().focus().toggleBold().run()}
-            onToggleItalic={() => editor.chain().focus().toggleItalic().run()}
-            onToggleUnderline={() =>
-              editor.chain().focus().toggleUnderline().run()
-            }
-            onSetTextAlign={(align) =>
-              editor.chain().focus().setTextAlign(align).run()
-            }
-            onToggleOrderedList={() =>
-              editor.chain().focus().toggleOrderedList().run()
-            }
-            onToggleBulletList={() =>
-              editor.chain().focus().toggleBulletList().run()
-            }
-            onInsertImage={() => {
-              const url = prompt("Image URL");
-              if (url) editor.chain().focus().setImage({ src: url }).run();
-            }}
+            onToggleBold={() => editor!.chain().focus().toggleBold().run()}
+            onToggleItalic={() => editor!.chain().focus().toggleItalic().run()}
+            // onToggleUnderline={() =>
+            //   editor!.chain().focus().toggleUnderline().run()
+            // }
+            // onSetTextAlign={(align) =>
+            //   editor!.chain().focus().setTextAlign(align).run()
+            // }
+            onToggleOrderedList={() => editor!.chain().focus().toggleOrderedList().run()}
+            onToggleBulletList={() => editor!.chain().focus().toggleBulletList().run()}
+            // onInsertImage={() => {
+            //   const url = prompt("Image URL");
+            //   if (url) editor!.chain().focus().setImage({ src: url }).run();
+            // }}
             onInsertLink={() => {
               const url = prompt("Link URL");
               if (url)
-                editor
+                editor!
                   .chain()
                   .focus()
                   .extendMarkRange("link")
-                  .setLink({ href: url })
+                  // .setLink({ href: url })
                   .run();
-            }}
-          />
+            } } onToggleUnderline={function (): void {
+              throw new Error("Function not implemented.");
+            } } onSetTextAlign={function (align: "left" | "center" | "right" | "justify"): void {
+              throw new Error("Function not implemented.");
+            } } onInsertImage={function (): void {
+              throw new Error("Function not implemented.");
+            } } onInsertEmoji={function (): void {
+              throw new Error("Function not implemented.");
+            } }          />
           <EditorContent editor={editor} className="min-h-[300px]" />
         </div>
       </div>
@@ -170,7 +171,10 @@ export default function OrderReviewPage() {
             isDragActive ? "border-blue-400 bg-blue-50" : "border-gray-200"
           }`}
         >
-          <input {...getInputProps()} />
+            <input
+    {...getInputProps()}
+    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+  />
           <UploadCloud />
           <p className="text-[#A0A4A8] text-2xl">Upload Image</p>
           <p className="text-[#A0A4A8] text-sm">
@@ -187,7 +191,7 @@ export default function OrderReviewPage() {
       </div>
 
       {/* Footer Actions */}
-      <div className="flex justify-end items-center px-6 py-4 bg-white rounded-b-xl shadow">
+      <div className="flex justify-end items-center px-6 py-4">
         <button className="flex items-center justify-center space-x-2 w-[200px] h-[60px] border border-primary-2 text-primary-2 rounded-lg hover:bg-indigo-50">
           <span>Cancel</span>
         </button>

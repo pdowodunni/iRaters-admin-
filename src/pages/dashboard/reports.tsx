@@ -14,11 +14,10 @@ type Report = {
   id: string;
   type: string;
   description: string;
-  date: string; // YYYY-MM-DD
+  date: string;
 };
 
 export default function ReportsPage() {
-  // --- stats for top row
   const stats = [
     {
       label: "Total Transactions",
@@ -46,7 +45,6 @@ export default function ReportsPage() {
     },
   ];
 
-  // --- mock table data
   const data = useMemo<Report[]>(
     () => [
       {
@@ -71,33 +69,34 @@ export default function ReportsPage() {
     []
   );
 
-  // --- column definitions
   const columns = useMemo<ColumnDef<Report>[]>(
     () => [
-      {
-        id: "select",
-        header: ({ table }) => (
-          <input
-            type="checkbox"
-            checked={table.getIsAllRowsSelected()}
-            ref={(el) =>
-              el && (el.indeterminate = table.getIsSomeRowsSelected())
-            }
-            onChange={table.getToggleAllRowsSelectedHandler()}
-            className="scale-125 mx-auto"
-          />
-        ),
-        cell: ({ row }) => (
-          <input
-            type="checkbox"
-            checked={row.getIsSelected()}
-            disabled={!row.getCanSelect()}
-            onChange={row.getToggleSelectedHandler()}
-            className="scale-125 mx-auto"
-          />
-        ),
-        size: 48,
-      },
+{
+  id: "select",
+  header: ({ table }) => (
+    <input
+      type="checkbox"
+      checked={table.getIsAllRowsSelected()}
+      ref={(el) => {
+        if (el) {
+          el.indeterminate = table.getIsSomeRowsSelected();
+        }
+      }}
+      onChange={table.getToggleAllRowsSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  cell: ({ row }) => (
+    <input
+      type="checkbox"
+      checked={row.getIsSelected()}
+      disabled={!row.getCanSelect()}
+      onChange={row.getToggleSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  size: 48,
+},
       {
         accessorKey: "type",
         header: "Report Type",
@@ -154,7 +153,6 @@ export default function ReportsPage() {
         ))}
       </div>
 
-      {/* Reports Table */}
       <div>
         <div className="table-wrapper">
           <div className="table-head">

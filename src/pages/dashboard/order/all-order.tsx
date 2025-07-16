@@ -31,30 +31,32 @@ export default function PendingOrdersPage() {
 
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
-      {
-        id: "select",
-        header: ({ table }) => (
-          <input
-            type="checkbox"
-            checked={table.getIsAllRowsSelected()}
-            ref={(el) =>
-              el && (el.indeterminate = table.getIsSomeRowsSelected())
-            }
-            onChange={table.getToggleAllRowsSelectedHandler()}
-            className="scale-125 mx-auto"
-          />
-        ),
-        cell: ({ row }) => (
-          <input
-            type="checkbox"
-            checked={row.getIsSelected()}
-            disabled={!row.getCanSelect()}
-            onChange={row.getToggleSelectedHandler()}
-            className="scale-125 mx-auto"
-          />
-        ),
-        size: 48,
-      },
+{
+  id: "select",
+  header: ({ table }) => (
+    <input
+      type="checkbox"
+      checked={table.getIsAllRowsSelected()}
+      ref={(el) => {
+        if (el) {
+          el.indeterminate = table.getIsSomeRowsSelected();
+        }
+      }}
+      onChange={table.getToggleAllRowsSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  cell: ({ row }) => (
+    <input
+      type="checkbox"
+      checked={row.getIsSelected()}
+      disabled={!row.getCanSelect()}
+      onChange={row.getToggleSelectedHandler()}
+      className="scale-125 mx-auto"
+    />
+  ),
+  size: 48,
+},
       { accessorKey: "userId", header: "User ID" },
       { accessorKey: "cryptoAmount", header: "cryptoAmount" },
       { accessorKey: "orderType", header: "Order Type" },
