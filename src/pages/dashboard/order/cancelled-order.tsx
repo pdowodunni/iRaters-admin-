@@ -21,42 +21,39 @@ import {
   ordersDetails,
   type OrderDetails,
 } from "../../../types/dashboard-types";
+import type { FilterField } from "../../../components/shared/filter-panel";
+import FilterPanel from "../../../components/shared/filter-panel";
 
-// // 1. Define your order type
-// type Order = {
-//   id: string;
-//   userId: string;
-//   orderType: string;
-//   fiatAmount: number;
-//   cryptoAmount: string;
-//   admin: string;
-//   date: string; // ISO
-//   status: "completed" | "pending" | "cancelled" | "failed";
-// };
-
-// // 2. Mock data
-// const allOrders: Order[] = Array.from({ length: 30 }).map((_, i) => ({
-//   id: `ord-${i + 1}`,
-//   userId: `usr__8Xf92LpTq${7 + (i % 5)}`,
-//   orderType: ["Buy BTC", "Buy USDT", "Buy ETH", "Sell USDT"][i % 4],
-//   fiatAmount: 500_000,
-//   cryptoAmount: ["0.0012 BTC", "100 USDT", "0.45 ETH", "0.0021 BTC"][i % 4],
-//   admin: "Abolaji Joseph",
-//   date: "2025-05-31T10:45:00",
-//   status: ["completed", "cancelled", "pending", "failed"][
-//     i % 4
-//   ] as Order["status"],
-// }));
 
 export default function CancelledOrdersPage() {
-  // 4. Filtered data
-  const data = useMemo(() => {
-    let d = ordersDetails;
-    d = d.filter((o) => o.status === "cancelled");
-    return d;
-  }, []);
 
-  // 5. Column definitions
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+    const filterFields: FilterField[] = [
+      {
+        key: "userId",
+        label: "User ID",
+        type: "text",
+      },
+      {
+        key: "orderType",
+        label: "Order Type",
+        type: "select",
+        options: ["Sell Crypto", "Sell Gift Card"],
+      },
+    ];
+
+    const rawData = useMemo(() => ordersDetails, []);
+    const data = useMemo(() => {
+      return rawData.filter((row) => {
+        if (filters.userId && row.userId !== filters.userId) return false;
+        if (filters.orderType && row.orderType !== filters.orderType) return false;
+        if (row.status !== "cancelled") return false;
+        return true;
+      });
+    }, [rawData, filters]);
+
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
 {
@@ -177,7 +174,9 @@ export default function CancelledOrdersPage() {
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Crypto Orders</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"                           onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
               <FilterLines />
               <span className="text-[14px] font-quicksand-Semibold">
                 Filters
@@ -190,6 +189,18 @@ export default function CancelledOrdersPage() {
               </span>
             </button>
           </div>
+                              {showFilter && (
+                                <FilterPanel
+                                  fields={filterFields}
+                                  setShowFilter={setShowFilter}
+                                  initial={filters}
+                                  onApply={(vals) => {
+                                    setFilters(vals);
+                                    setShowFilter(false);
+                                  }}
+                                  onResetAll={() => setFilters({})}
+                                />
+                              )}
         </div>
 
         <div className="w-full overflow-x-auto">

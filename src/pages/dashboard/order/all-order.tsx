@@ -22,14 +22,40 @@ import {
   type OrderDetails,
 } from "../../../types/dashboard-types";
 import { exportTableToCsv } from "../../../utils/exportCsv";
+import type { FilterField } from "../../../components/shared/filter-panel";
+import FilterPanel from "../../../components/shared/filter-panel";
 
 export default function PendingOrdersPage() {
-  const data = useMemo(() => {
-    let d = ordersDetails;
-    return d;
-  }, []);
 
-  const columns = useMemo<ColumnDef<OrderDetails>[]>(
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+  const filterFields: FilterField[] = [
+    {
+      key: "userId",
+      label: "User ID",
+      type: "text",
+    },
+    {
+      key: "orderType",
+      label: "Order Type",
+      type: "select",
+      options: ["Sell Crypto", "Sell Gift Card"],
+    },
+  ];
+
+    const rawData = useMemo(() => ordersDetails, []);
+    const data = useMemo(() => {
+      return rawData.filter((row) => {
+        if (filters.userId && row.userId !== filters.userId) return false;
+        if (filters.orderType && row.orderType !== filters.orderType) return false;
+
+        return true;
+      });
+    }, [rawData, filters]);
+
+
+const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
 {
   id: "select",
@@ -58,7 +84,6 @@ export default function PendingOrdersPage() {
   size: 48,
 },
       { accessorKey: "userId", header: "User ID" },
-      { accessorKey: "cryptoAmount", header: "cryptoAmount" },
       { accessorKey: "orderType", header: "Order Type" },
       {
         accessorKey: "fiatAmount",
@@ -69,7 +94,7 @@ export default function PendingOrdersPage() {
       { accessorKey: "cryptoAmount", header: "Crypto" },
       { accessorKey: "admin", header: "Admin" },
       {
-        accessorKey: "submittedAt",
+        accessorKey: "date",
         header: "Date",
         cell: ({ getValue }) => {
           const d = new Date(getValue<string>());
@@ -150,7 +175,11 @@ export default function PendingOrdersPage() {
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Crypto Orders</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"
+                          onClick={() => {
+                setShowFilter((v) => !v);
+              }}
+            >
               <FilterLines />
               <span className="text-[14px] font-quicksand-Semibold">
                 Filters
@@ -175,6 +204,18 @@ export default function PendingOrdersPage() {
               </span>
             </button>
           </div>
+                    {showFilter && (
+                      <FilterPanel
+                        fields={filterFields}
+                        setShowFilter={setShowFilter}
+                        initial={filters}
+                        onApply={(vals) => {
+                          setFilters(vals);
+                          setShowFilter(false);
+                        }}
+                        onResetAll={() => setFilters({})}
+                      />
+                    )}
         </div>
 
         <div className="w-full overflow-x-auto">

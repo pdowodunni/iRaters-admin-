@@ -8,6 +8,8 @@ import {
 } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import { Ellipses, Eye, FilterLines, ArrowDown } from "../../assets/icons";
+import type { FilterField } from "../../components/shared/filter-panel";
+import FilterPanel from "../../components/shared/filter-panel";
 
 type User = {
   rank: number;
@@ -17,8 +19,26 @@ type User = {
   amount: number;
 };
 
+const filterFields: FilterField[] = [
+  {
+    key: "userId",
+    label: "User ID",
+    type: "text",
+  },
+  {
+    key: "phone",
+    label: "Phone Number",
+    type: "text",
+  },
+];
+
 const Leaderboard = () => {
-  const data = useMemo<User[]>(
+  
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+  
+  const mockData = useMemo<User[]>(
     () =>
       Array.from({ length: 9 }).map((_, i) => ({
         rank: i + 1,
@@ -56,6 +76,15 @@ const Leaderboard = () => {
       </div>
     );
   }
+
+    const rawData = useMemo(() => mockData, []);
+    const data = useMemo(() => {
+      return rawData.filter((row) => {
+        if (filters.type && row.userId !== filters.userId) return false;
+        if (filters.method && row.phone !== filters.phone) return false;
+        return true;
+      });
+    }, [rawData, filters]);
 
   const columns = useMemo<ColumnDef<User>[]>(
     () => [
@@ -143,10 +172,25 @@ const Leaderboard = () => {
       <div className="table-wrapper">
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Top Users</p>
-          <button className="text-sm text-gray-500 flex items-center space-x-1">
+          <button className="text-sm text-gray-500 flex items-center space-x-1"               onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
             <FilterLines />
             <span>Filters</span>
           </button>
+
+                    {showFilter && (
+                      <FilterPanel
+                        fields={filterFields}
+                        setShowFilter={setShowFilter}
+                        initial={filters}
+                        onApply={(vals) => {
+                          setFilters(vals);
+                          setShowFilter(false);
+                        }}
+                        onResetAll={() => setFilters({})}
+                      />
+                    )}
         </div>
         <div className="w-full overflow-x-auto">
           <table className="min-w-[1100px] text-sm w-full">

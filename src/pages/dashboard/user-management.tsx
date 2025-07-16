@@ -19,6 +19,8 @@ import {
   ArrowDown,
 } from "../../assets/icons";
 import StatusBadge from "../../components/shared/status-badge";
+import type { FilterField } from "../../components/shared/filter-panel";
+import FilterPanel from "../../components/shared/filter-panel";
 // import { users, UserDetails } from "../../data/users";
 
 type UserSummary = Pick<
@@ -79,8 +81,37 @@ export const users: UserDetails[] = Array.from({ length: 20 }).map((_, i) => {
 });
 
 export default function UserManagementPage() {
-  // slice down to summary
-  const data = useMemo<UserSummary[]>(
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+  const filterFields: FilterField[] = [
+    {
+      key: "name",
+      label: "User Name",
+      type: "text",
+    },
+    {
+      key: "kycStatus",
+      label: "KYC Status",
+      type: "select",
+      options: ["verified", "pending", "unverified"],
+    },
+    // {
+    //   key: "accountStatus",
+    //   label: "Account Status",
+    //   type: "select",
+    //   options: ["Active", "Suspended", "Banned"],
+    // },
+    // {
+    //   key: "bankName",
+    //   label: "Bank Name",
+    //   type: "select",
+    //   options: ["Kuda PLC", "GTBank"],
+    // },
+  ];
+
+
+  const rawData = useMemo<UserSummary[]>(
     () =>
       users.map(
         ({ id, name, email, phone, transactions, joinedAt, kycStatus }) => ({
@@ -95,6 +126,17 @@ export default function UserManagementPage() {
       ),
     []
   );
+
+      const data = useMemo(() => {
+        return rawData.filter((row) => {
+          if (filters.name && row.name !== filters.name) return false;
+          if (filters.kycStatus && row.kycStatus !== filters.kycStatus) return false;
+          // if (filters.accountStatus && row.accountStatus !== filters.accountStatus) return false;
+          // if (filters.bankName && row.bankName !== filters.bankName) return false;
+  
+          return true;
+        });
+      }, [rawData, filters]);
 
   const columns = useMemo<ColumnDef<UserSummary>[]>(
     () => [
@@ -223,7 +265,9 @@ export default function UserManagementPage() {
         <div className="table-head flex justify-between">
           <p className="text-lg font-semibold">Users List</p>
           <div className="flex items-center space-x-5">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"                           onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
               <FilterLines />
               <span>Filters</span>
             </button>
@@ -235,6 +279,18 @@ export default function UserManagementPage() {
               <span className="text-sm">Add New User</span>
             </button>
           </div>
+                              {showFilter && (
+                                <FilterPanel
+                                  fields={filterFields}
+                                  setShowFilter={setShowFilter}
+                                  initial={filters}
+                                  onApply={(vals) => {
+                                    setFilters(vals);
+                                    setShowFilter(false);
+                                  }}
+                                  onResetAll={() => setFilters({})}
+                                />
+                              )}
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-[1100px] w-full text-sm">

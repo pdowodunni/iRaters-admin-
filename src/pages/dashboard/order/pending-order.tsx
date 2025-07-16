@@ -21,14 +21,35 @@ import {
   ordersDetails,
   type OrderDetails,
 } from "../../../types/dashboard-types";
+import FilterPanel, { type FilterField } from "../../../components/shared/filter-panel";
 
 export default function PendingOrdersPage() {
-  // 4. Filtered data
-  const data = useMemo(() => {
-    let d = ordersDetails;
-    d = d.filter((o) => o.status === "pending");
-    return d;
-  }, []);
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+    const filterFields: FilterField[] = [
+      {
+        key: "userId",
+        label: "User ID",
+        type: "text",
+      },
+      {
+        key: "orderType",
+        label: "Order Type",
+        type: "select",
+        options: ["Sell Crypto", "Sell Gift Card"],
+      },
+    ];
+
+    const rawData = useMemo(() => ordersDetails, []);
+    const data = useMemo(() => {
+      return rawData.filter((row) => {
+        if (filters.userId && row.userId !== filters.userId) return false;
+        if (filters.orderType && row.orderType !== filters.orderType) return false;
+        if (row.status !== "pending") return false;
+        return true;
+      });
+    }, [rawData, filters]);
 
   // 5. Column definitions
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
@@ -151,7 +172,9 @@ export default function PendingOrdersPage() {
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Crypto Orders</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"                           onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
               <FilterLines />
               <span className="text-[14px] font-quicksand-Semibold">
                 Filters
@@ -164,6 +187,18 @@ export default function PendingOrdersPage() {
               </span>
             </button>
           </div>
+                              {showFilter && (
+                      <FilterPanel
+                        fields={filterFields}
+                        setShowFilter={setShowFilter}
+                        initial={filters}
+                        onApply={(vals) => {
+                          setFilters(vals);
+                          setShowFilter(false);
+                        }}
+                        onResetAll={() => setFilters({})}
+                      />
+                    )}
         </div>
 
         <div className="w-full overflow-x-auto">
