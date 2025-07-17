@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-table";
 import { StatBox } from "../../components/shared/stat-box";
 import { ArrowDown, DocumentDownload, FilterLines } from "../../assets/icons";
+import type { FilterField } from "../../components/shared/filter-panel";
+import FilterPanel from "../../components/shared/filter-panel";
 
 type Report = {
   id: string;
@@ -18,6 +20,9 @@ type Report = {
 };
 
 export default function ReportsPage() {
+
+
+  // DATA FOR STAT BOXES
   const stats = [
     {
       label: "Total Transactions",
@@ -45,7 +50,7 @@ export default function ReportsPage() {
     },
   ];
 
-  const data = useMemo<Report[]>(
+  const mockData = useMemo<Report[]>(
     () => [
       {
         id: "r1",
@@ -68,6 +73,35 @@ export default function ReportsPage() {
     ],
     []
   );
+
+  const filterFields: FilterField[] = [
+    {
+      key: "type",
+      label: "Report Type",
+      type: "text",
+    },
+    { key: "date", label: "Date Range", type: "dateRange" },
+  ];
+  
+
+    // SETTING UP THE FILTER 
+  const [filters, setFilters] = useState<Record<string, any>>({});
+  const [showFilter, setShowFilter] = useState(false);
+
+  const rawData = useMemo(() => mockData, []);
+  const data = useMemo(() => {
+    // FILTER THE TABLE ROW BASED ON INPUTS FROM FORM
+    return rawData.filter((row) => {
+      if (filters.type && row.type !== filters.type) return false;
+      if (filters.date) {
+        const d = row.date;
+        const from = filters.date.from || "0000-01-01";
+        const to = filters.date.to || "9999-12-31";
+        if (d < from || d > to) return false;
+      }
+      return true;
+    });
+  }, [rawData, filters]);
 
   const columns = useMemo<ColumnDef<Report>[]>(
     () => [
@@ -158,7 +192,9 @@ export default function ReportsPage() {
           <div className="table-head">
             <p className="text-lg font-semibold m-0 p-0">Reports</p>
             <div className="flex justify-center gap-5 items-center">
-              <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+              <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"               onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
                 <FilterLines />
                 <span className="text-[14px] font-quicksand-Semibold">
                   Filters
@@ -177,6 +213,18 @@ export default function ReportsPage() {
                 <option>90 days</option>
               </select>
             </div>
+                      {showFilter && (
+                        <FilterPanel
+                          fields={filterFields}
+                          setShowFilter={setShowFilter}
+                          initial={filters}
+                          onApply={(vals) => {
+                            setFilters(vals);
+                            setShowFilter(false);
+                          }}
+                          onResetAll={() => setFilters({})}
+                        />
+                      )}
           </div>
 
           <div className="overflow-x-auto">

@@ -13,6 +13,31 @@ import {
   Link2,
 } from "lucide-react";
 
+function ToolbarButton({
+  onClick,
+  title,
+  active,
+  children,
+}: {
+  onClick: () => void;
+  title: string;
+  active?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      title={title}
+      className={`p-1 rounded hover:bg-gray-100 ${
+        active ? "bg-blue-100 text-blue-600" : ""
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+
 interface RichTextToolbarProps {
   onToggleBold: () => void;
   onToggleItalic: () => void;
@@ -20,9 +45,17 @@ interface RichTextToolbarProps {
   onSetTextAlign: (align: "left" | "center" | "right" | "justify") => void;
   onToggleOrderedList: () => void;
   onToggleBulletList: () => void;
-  onInsertImage: () => void;
+  // onInsertImage: () => void;
   onInsertLink: () => void;
-  onInsertEmoji: () => void;
+  // onInsertEmoji: () => void;
+  activeFormats: {
+    bold: boolean;
+    italic: boolean;
+    underline: boolean;
+    align: "left" | "center" | "right" | "justify";
+    orderedList: boolean;
+    bulletList: boolean;
+  };
 }
 
 export function RichTextToolbar({
@@ -32,48 +65,76 @@ export function RichTextToolbar({
   onSetTextAlign,
   onToggleOrderedList,
   onToggleBulletList,
-  onInsertImage,
+  // onInsertImage,
   onInsertLink,
-  onInsertEmoji,
+  // onInsertEmoji,
+  activeFormats,
 }: RichTextToolbarProps) {
   return (
-    <div className="flex items-center space-x-6 border-b border-gray-200 py-2 mb-4">
-      <button onClick={onToggleBold} title="Bold">
+    <div className="flex flex-wrap items-center space-x-3 border-b border-gray-200 py-2 mb-4">
+      <ToolbarButton onClick={onToggleBold} title="Bold" active={activeFormats.bold}>
         <Bold size={20} />
-      </button>
-      <button onClick={onToggleItalic} title="Italic">
+      </ToolbarButton>
+      <ToolbarButton onClick={onToggleItalic} title="Italic" active={activeFormats.italic}>
         <Italic size={20} />
-      </button>
-      <button onClick={onToggleUnderline} title="Underline">
+      </ToolbarButton>
+      <ToolbarButton onClick={onToggleUnderline} title="Underline" active={activeFormats.underline}>
         <Underline size={20} />
-      </button>
-      <div className="w-px h-6 bg-gray-300" />
-      <button onClick={() => onSetTextAlign("left")} title="Align Left">
+      </ToolbarButton>
+
+      <Divider />
+
+      <ToolbarButton
+        onClick={() => onSetTextAlign("left")}
+        title="Align Left"
+        active={activeFormats.align === "left"}
+      >
         <AlignLeft size={20} />
-      </button>
-      <button onClick={() => onSetTextAlign("center")} title="Align Center">
+      </ToolbarButton>
+      <ToolbarButton
+        onClick={() => onSetTextAlign("center")}
+        title="Align Center"
+        active={activeFormats.align === "center"}
+      >
         <AlignCenter size={20} />
-      </button>
-      <button onClick={() => onSetTextAlign("right")} title="Align Right">
+      </ToolbarButton>
+      <ToolbarButton
+        onClick={() => onSetTextAlign("right")}
+        title="Align Right"
+        active={activeFormats.align === "right"}
+      >
         <AlignRight size={20} />
-      </button>
-      <button onClick={() => onSetTextAlign("justify")} title="Justify">
+      </ToolbarButton>
+      <ToolbarButton
+        onClick={() => onSetTextAlign("justify")}
+        title="Justify"
+        active={activeFormats.align === "justify"}
+      >
         <AlignJustify size={20} />
-      </button>
-      <div className="w-px h-6 bg-gray-300" />
-      <button onClick={onToggleOrderedList} title="Numbered List">
+      </ToolbarButton>
+
+      <Divider />
+
+      <ToolbarButton onClick={onToggleOrderedList} title="Numbered List" active={activeFormats.orderedList}>
         <ListOrdered size={20} />
-      </button>
-      <button onClick={onToggleBulletList} title="Bullet List">
+      </ToolbarButton>
+      <ToolbarButton onClick={onToggleBulletList} title="Bullet List" active={activeFormats.bulletList}>
         <List size={20} />
-      </button>
-      <div className="w-px h-6 bg-gray-300" />
-      <button onClick={onInsertImage} title="Insert Image">
+      </ToolbarButton>
+
+      <Divider />
+
+      {/* <ToolbarButton onClick={onInsertImage} title="Insert Image">
         <ImageIcon size={20} />
-      </button>
-      <button onClick={onInsertLink} title="Insert Link">
+      </ToolbarButton> */}
+      <ToolbarButton onClick={onInsertLink} title="Insert Link">
         <Link2 size={20} />
-      </button>
+      </ToolbarButton>
     </div>
   );
 }
+
+function Divider() {
+  return <div className="w-px h-6 bg-gray-300" />;
+}
+

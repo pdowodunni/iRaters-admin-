@@ -4,20 +4,33 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useDropzone } from "react-dropzone";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import Underline from '@tiptap/extension-underline';
+import TextAlign from '@tiptap/extension-text-align';
+import BulletList from '@tiptap/extension-bullet-list';
+import OrderedList from '@tiptap/extension-ordered-list';
+import ListItem from "@tiptap/extension-list-item";
+import Image from '@tiptap/extension-image';
+import Link from '@tiptap/extension-link'
 import { type OrderDetails } from "../../types/dashboard-types";
 import { CheveronDown, Copy, UploadCloud } from "../../assets/icons";
 import { RichTextToolbar } from "../../components/text-editor-toolbar";
+import UpdateStatusButton from "../../components/shared/status-dropdown";
+import { listItem } from "@tiptap/pm/schema-list";
 
 export default function OrderReviewPage() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  // GET ALL THE ORDER DETAILS
   const order = location.state as OrderDetails;
 
+  // IF THE DETAILS IS NOT FOUND, GO BACK TO THE ORDER TABLE 
   if (!order) {
     navigate(-1);
     return null;
   }
 
+  // FORMAT DATE, PROLLY NOT NECCESSARY
   const fmt = (iso: string) => {
     const d = new Date(iso);
     return (
@@ -32,19 +45,53 @@ export default function OrderReviewPage() {
   };
 
 
-  const editor = useEditor({ extensions: [StarterKit], content: "" });
+  const editor = useEditor({ extensions: [
+        StarterKit.configure({
+      bulletList: false,
+      orderedList: false,
+    }),
+    Underline,
+    TextAlign.configure({
+      types: ['heading', 'paragraph'],
+    }),
+    BulletList,
+    OrderedList,
+    ListItem,
+    Image,
+    Link.configure({
+    openOnClick: true,
+    autolink: true,
+    linkOnPaste: true,
+    HTMLAttributes: {
+      class: 'text-blue-600 underline',
+    },
+  }),
+  ],
+  content: "",
+  editorProps: {
+      attributes: {
+        class:
+          "prose-sm focus:outline-none relative w-full h-full min-h-[300px] p-2 pt-0 text-gray-800",
+      },
+    }, });
 
+  // FILE DRAG AND DROP SETUP, MODIFY AS NEEDED 
   const [files, setFiles] = useState<File[]>([]);
   const onDrop = useCallback((accepted: File[]) => setFiles(accepted), []);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: { "image/*": [], "application/pdf": [] },
-    maxSize: 5 * 1024 * 1024,
+    accept: { "image/*": [], "application/pdf": [] }, // TYPE OF FILES ALLOWED 
+    maxSize: 5 * 1024 * 1024, // SIZE, 5MB
   });
 
+    const handleStatusSelect = (value: string)=>{
+    // THE ACTION (PROLLY AN ENDPOINT OR SOMETHING) HERE, EVERYWHERE GOOD
+    console.log(value)
+  }
+
   return (
-    <div className="space-y-10 w-full table-wrapper">
-      <div className="flex justify-between items-center px-12 py-6 border-b-[2px] border-[#EAECF0]">
+    <div className="space-y-10 w-full details-wrapper">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-4 md:px-12 py-6 border-b-[2px] border-[#EAECF0]">
         <div>
           <p className="text-3xl font-quicksand-Semibold">{order?.title}</p>
           <p className="text-[16px]">
@@ -56,8 +103,8 @@ export default function OrderReviewPage() {
           <span>Download Receipt</span>
         </button>
       </div>
-      <div className="grid md:grid-cols-2 gap-6 px-6">
-        <div className="bg-[#F4F6FA] rounded-xl p-6 space-y-10">
+      <div className="grid xl:grid-cols-2 gap-6 px-1 md:px-6">
+        <div className="bg-[#F4F6FA] rounded-xl p-3 md:p-6 space-y-10">
           <section className="flex flex-col gap-6">
             <p className="text-[24px] font-quicksand-bold">Order Details</p>
             <dl className="grid grid-cols-2 gap-y-6">
@@ -97,7 +144,7 @@ export default function OrderReviewPage() {
           </section>
         </div>
         {/* User Info */}
-        <div className="bg-[#F4F6FA] rounded-xl p-6 space-y-8">
+        <div className="bg-[#F4F6FA] rounded-xl p-3 md:p-6 space-y-8">
           <section className="flex flex-col gap-6">
             <p className="text-[24px] font-quicksand-bold">User Info</p>
             <dl className="grid grid-cols-2 gap-y-6">
@@ -120,50 +167,53 @@ export default function OrderReviewPage() {
       </div>
 
       {/* Attach Message */}
-      <div className="px-6">
+      <div className="px-3 md:px-6">
         <p className="text-xl font-quicksand-Semibold mb-4">
           Attach Message (optional)
         </p>
-        <div className="border border-gray-200 rounded-lg p-2">
+        <div className="border relative border-gray-200 rounded-lg p-2">
           <RichTextToolbar
-            onToggleBold={() => editor!.chain().focus().toggleBold().run()}
-            onToggleItalic={() => editor!.chain().focus().toggleItalic().run()}
-            // onToggleUnderline={() =>
-            //   editor!.chain().focus().toggleUnderline().run()
-            // }
-            // onSetTextAlign={(align) =>
-            //   editor!.chain().focus().setTextAlign(align).run()
-            // }
-            onToggleOrderedList={() => editor!.chain().focus().toggleOrderedList().run()}
-            onToggleBulletList={() => editor!.chain().focus().toggleBulletList().run()}
-            // onInsertImage={() => {
-            //   const url = prompt("Image URL");
-            //   if (url) editor!.chain().focus().setImage({ src: url }).run();
-            // }}
-            onInsertLink={() => {
-              const url = prompt("Link URL");
-              if (url)
-                editor!
-                  .chain()
-                  .focus()
-                  .extendMarkRange("link")
-                  // .setLink({ href: url })
-                  .run();
-            } } onToggleUnderline={function (): void {
-              throw new Error("Function not implemented.");
-            } } onSetTextAlign={function (align: "left" | "center" | "right" | "justify"): void {
-              throw new Error("Function not implemented.");
-            } } onInsertImage={function (): void {
-              throw new Error("Function not implemented.");
-            } } onInsertEmoji={function (): void {
-              throw new Error("Function not implemented.");
-            } }          />
-          <EditorContent editor={editor} className="min-h-[300px]" />
+        onToggleBold={() => editor!.chain().focus().toggleBold().run()}
+        onToggleItalic={() => editor!.chain().focus().toggleItalic().run()}
+        onToggleUnderline={() => editor!.chain().focus().toggleUnderline().run()}
+        onSetTextAlign={(align) => editor!.chain().focus().setTextAlign(align).run()}
+        onToggleOrderedList={() => editor!.chain().focus().toggleOrderedList().run()}
+        onToggleBulletList={() => editor!.chain().focus().toggleBulletList().run()}
+        // onInsertImage={() => {
+        //   const url = window.prompt("Enter image URL");
+        //   if (url) {
+        //     editor!.chain().focus().setImage({ src: url }).run();
+        //   }
+        // }}
+        onInsertLink={() => {
+          const url = window.prompt("Enter link URL");
+          if (url) {
+            editor!.chain().focus().setLink({ href: url }).run();
+          }
+        }}
+        // onInsertEmoji={() => {
+        //   editor!.chain().focus().insertContent("😊").run();
+        // }}
+        activeFormats={{
+          bold: editor!.isActive("bold"),
+          italic: editor!.isActive("italic"),
+          underline: editor!.isActive("underline"),
+          align:
+            (["left", "center", "right", "justify"].find((a) => editor!.isActive({ textAlign: a })) as
+              | "left"
+              | "center"
+              | "right"
+              | "justify") || "left",
+          orderedList: editor!.isActive("orderedList"),
+          bulletList: editor!.isActive("bulletList"),
+        }}
+      />
+          <EditorContent editor={editor} className="min-h-[300px] relative" />
         </div>
       </div>
 
       {/* Image Upload */}
-      <div className="px-6">
+      <div className="px-3 md:px-6">
         <p className="text-xl font-quicksand-Semibold mb-4">Image</p>
         <div
           {...getRootProps()}
@@ -178,7 +228,7 @@ export default function OrderReviewPage() {
           <UploadCloud />
           <p className="text-[#A0A4A8] text-2xl">Upload Image</p>
           <p className="text-[#A0A4A8] text-sm">
-            Supported format: jpeg, png, pdf. Max file size: 5 mb
+            Supported format: jpeg, png, pdf. Max file size: 5 MB
           </p>
         </div>
         {files.length > 0 && (
@@ -191,17 +241,17 @@ export default function OrderReviewPage() {
       </div>
 
       {/* Footer Actions */}
-      <div className="flex justify-end items-center px-6 py-4">
+      <div className="flex flex-col sm:flex-row justify-end items-end sm:items-center px-3 md:px-6 py-4 gap-2">
         <button className="flex items-center justify-center space-x-2 w-[200px] h-[60px] border border-primary-2 text-primary-2 rounded-lg hover:bg-indigo-50">
           <span>Cancel</span>
         </button>
-        <div className="p-6 flex justify-end">
-          <button className="bg-primary-2 text-white w-[200px] h-[60px] rounded-l-[8px] hover:bg-primary-2">
-            Update Status
-          </button>
-          <button className="w-[60px] h-[60px] bg-[#060D8F] rounded-r-[8px] flex items-center justify-center">
-            <CheveronDown />
-          </button>
+        <div className="flex justify-end">
+                  <UpdateStatusButton label="Update Status"
+                  onSelect={handleStatusSelect}
+                  actions={[
+                    { label: "Approve", value: "approve" },
+                    { label: "Reject", value: "reject" },
+                  ]}/>
         </div>
       </div>
     </div>

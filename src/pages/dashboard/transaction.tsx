@@ -19,6 +19,7 @@ import {
 import StatusBadge from "../../components/shared/status-badge";
 import type { FilterField } from "../../components/shared/filter-panel";
 import FilterPanel from "../../components/shared/filter-panel";
+import { exportTableToCsv } from "../../utils/exportCsv";
 
 type Tx = {
   id: string;
@@ -141,15 +142,10 @@ export default function TransactionsPage() {
             month: "2-digit",
             year: "numeric",
           });
-          // " " +
-          // d.toLocaleTimeString(undefined, {
-          //   hour: "2-digit",
-          //   minute: "2-digit",
-          // })
         },
       },
       {
-        id: "status",
+        accessorKey: "status",
         header: "Status",
         cell: ({ row }) => {
           const s = row.original.status;
@@ -227,7 +223,7 @@ export default function TransactionsPage() {
                 Filters
               </span>
             </button>
-            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50" onClick={() => exportTableToCsv(table, "transactions.csv")}>
               <DownloadCloud />
               <span className="text-[14px] font-quicksand-Semibold">
                 Export
@@ -255,7 +251,6 @@ export default function TransactionsPage() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    // const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}

@@ -14,7 +14,11 @@ import {
   FilterLines,
   CloseCircle as CloseIcon,
   ArrowDown,
+  DownloadCloud,
 } from "../../assets/icons";
+import type { FilterField } from "../../components/shared/filter-panel";
+import FilterPanel from "../../components/shared/filter-panel";
+import { exportAllRowToCsv } from "../../utils/exportAllRow";
 
 type Activity = {
   id: string;
@@ -27,8 +31,7 @@ type Activity = {
 };
 
 export default function ActivityLogPage() {
-  // 1) your mock data
-  const data = useMemo<Activity[]>(
+  const mockData = useMemo<Activity[]>(
     () =>
       Array.from({ length: 12 }).map((_, i) => ({
         id: `act-${i + 1}`,
@@ -47,8 +50,39 @@ export default function ActivityLogPage() {
     []
   );
 
-  // 2) table selection state (same as before)
-  const [rowSelection, setRowSelection] = useState({});
+  const filterFields: FilterField[] = [
+    {
+      key: "adminEmail",
+      label: "Admin Email",
+      type: "text",
+    },
+    {
+      key: "action",
+      label: "Action",
+      type: "select",
+      options: [
+          "Logged in",
+          "Approved Order",
+          "Changed BTC rate",
+          "Rejected Order",
+        ],
+    },
+  ];
+
+    // SETTING UP THE FILTER 
+    const [filters, setFilters] = useState<Record<string, any>>({});
+    const [showFilter, setShowFilter] = useState(false);
+  
+    const rawData = useMemo(() => mockData, []);
+    const data = useMemo(() => {
+      // FILTER THE TABLE ROW BASED ON INPUTS FROM FORM
+      return rawData.filter((row) => {
+        if (filters.adminEmail && row.adminEmail !== filters.adminEmail) return false;
+        if (filters.action && row.action !== filters.action) return false;
+        return true;
+      });
+    }, [rawData, filters]);
+
 
   const columns = useMemo<ColumnDef<Activity>[]>(
     () => [
@@ -62,7 +96,6 @@ export default function ActivityLogPage() {
         if (el) {
           el.indeterminate = table.getIsSomeRowsSelected();
         }
-        // no return value → void
       }}
       onChange={table.getToggleAllRowsSelectedHandler()}
       className="scale-125 mx-auto"
@@ -155,14 +188,34 @@ export default function ActivityLogPage() {
         <div className="table-head">
           <p className="text-lg font-semibold m-0 p-0">Activity Log</p>
           <div className="flex justify-center gap-5 items-center">
-            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800">
+            <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"               onClick={() => {
+                setShowFilter((v) => !v);
+              }}>
               <FilterLines />
               <span>Filters</span>
             </button>
-            <button className="flex items-center text-primary-2 hover:underline">
+            {/* <button className="flex items-center text-primary-2 hover:underline">
               <span>Download All</span>
-            </button>
+            </button> */}
+                        <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50" onClick={() => exportAllRowToCsv(table, "activity-tracker.csv")}>
+                          <DownloadCloud />
+                          <span className="text-[14px] font-quicksand-Semibold">
+                            Export
+                          </span>
+                        </button>
           </div>
+                    {showFilter && (
+                      <FilterPanel
+                        fields={filterFields}
+                        setShowFilter={setShowFilter}
+                        initial={filters}
+                        onApply={(vals) => {
+                          setFilters(vals);
+                          setShowFilter(false);
+                        }}
+                        onResetAll={() => setFilters({})}
+                      />
+                    )}
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-[1100px] text-sm w-full">

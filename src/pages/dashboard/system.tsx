@@ -55,8 +55,8 @@ const System = () => {
   return (
     <div className="w-full">
       {/* <----------- Tab -----------> */}
-      <div className="p-4 mb-20">
-        <nav className="flex justify-between relative">
+      <div className="p-4 mb-20 overflow-x-auto">
+        <nav className="flex flex-nowrap justify-between relative">
           {tabs.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -72,7 +72,7 @@ const System = () => {
               <span className="">
                 <Icon color="currentColor" />
               </span>
-              <span className="font-medium">{label}</span>
+              <span className="font-medium whitespace-nowrap">{label}</span>
             </NavLink>
           ))}
           {/* <----------- Bottom Line -----------> */}

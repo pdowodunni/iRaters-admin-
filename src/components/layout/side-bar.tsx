@@ -2,11 +2,9 @@ import { NavLink } from "react-router-dom";
 import { MenuItems } from "../../utils/side-bar-items";
 import { useLocation } from "react-router-dom";
 import { CheveronDown } from "../../assets/icons";
-import { useEffect } from "react";
 
 const Sidebar = () => {
-  // const [openOrders, setOpenOrders] = useState(false);
-  // const [openManagement, setOpenManagement] = useState(false);
+
 
   // <---------- GET CURRENT PAGE FROM URL PARAMS ---------->
   function useLastPathSegment() {
@@ -25,7 +23,7 @@ const Sidebar = () => {
       currentPage = "Activity Tracker";
 
   return (
-    <aside className="w-[256px] bg-white h-screen">
+    <aside className="hidden md:block w-[256px] bg-white h-screen">
       <div className="w-full h-[80px] flex justify-center items-center">
         <img src="/images/logo-full.png" alt="iRaters logo" width={120} />
       </div>

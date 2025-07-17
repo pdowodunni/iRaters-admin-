@@ -1,7 +1,8 @@
 // src/pages/dashboard/UserDetailsPage.tsx
-import React from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CheveronDown } from "../../assets/icons";
+import UpdateStatusButton from "../../components/shared/status-dropdown";
 
 export interface UserDetails {
   id: string;
@@ -31,6 +32,11 @@ export default function UserDetailsPage() {
   const navigate = useNavigate();
   const user = location.state as UserDetails | undefined;
 
+  const handleStatusSelect = (value: string)=>{
+    // THE ACTION (PROLLY AN ENDPOINT OR SOMETHING) HERE, EVERYWHERE GOOD
+    console.log(value)
+  }
+
   if (!user) {
     // no state passed—redirect back
     navigate(-1);
@@ -51,8 +57,8 @@ export default function UserDetailsPage() {
   };
 
   return (
-    <div className="space-y-10 w-full table-wrapper py-6">
-      <div className="flex justify-between items-center px-12 py-6 border-b-[2px] border-[#EAECF0]">
+    <div className="space-y-10 w-full details-wrapper py-6 overflow-y">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-4 md:px-12 py-6 border-b-[2px] border-[#EAECF0]">
         <div>
           <p className="text-3xl font-quicksand-Semibold">{user.name}</p>
           <p className="text-[16px]">
@@ -65,8 +71,8 @@ export default function UserDetailsPage() {
         </button>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6 px-6">
-        <div className="bg-[#F4F6FA] rounded-xl p-6 space-y-10">
+      <div className="grid xl:grid-cols-2 gap-6 px-1 md:px-6">
+        <div className="bg-[#F4F6FA] rounded-xl p-3 md:p-6 space-y-10">
           <section className="flex flex-col gap-6">
             <p className="text-2xl font-quicksand-bold">Basic Information</p>
             <dl className="grid grid-cols-2 gap-y-6">
@@ -132,12 +138,14 @@ export default function UserDetailsPage() {
       </div>
 
       <div className="p-6 flex justify-end">
-        <button className="bg-primary-2 text-white w-[200px] h-[60px] rounded-l-[8px] hover:bg-primary-2">
-          Update Status
-        </button>
-        <button className="w-[60px] h-[60px] bg-[#060D8F] rounded-r-[8px] flex items-center justify-center">
-          <CheveronDown />
-        </button>
+
+        <UpdateStatusButton label="Update Status"
+        onSelect={handleStatusSelect}
+        actions={[
+          { label: "Suspend", value: "suspend" },
+          { label: "Reinstate", value: "reinstate" },
+          { label: "Ban", value: "ban" },
+        ]}/>
       </div>
     </div>
   );

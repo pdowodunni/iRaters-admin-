@@ -146,11 +146,13 @@ export function TransactionsTable() {
 
   const [sorting, setSorting] = useState<SortingState>([]);
 
+  // SETTING UP THE FILTER 
   const [filters, setFilters] = useState<Record<string, any>>({});
   const [showFilter, setShowFilter] = useState(false);
 
   const rawData = useMemo(() => mockData, []);
   const data = useMemo(() => {
+    // FILTER THE TABLE ROW BASED ON INPUTS FROM FORM
     return rawData.filter((row) => {
       if (filters.type && row.type !== filters.type) return false;
       if (filters.method && row.method !== filters.method) return false;

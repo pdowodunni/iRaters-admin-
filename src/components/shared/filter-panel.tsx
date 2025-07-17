@@ -129,7 +129,7 @@ export default function FilterPanel({
                 onChange={(e) =>
                   handleChange(f.key, e.target.value || undefined)
                 }
-                className="w-full rounded-[8px] border-[#D5D5D5] text-light-text px-2 py-3 text-sm"
+                className="w-full border rounded-[8px] border-[#D5D5D5] text-light-text px-2 py-3 text-sm"
               />
             )}
           </div>

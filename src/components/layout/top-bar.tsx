@@ -1,12 +1,18 @@
 import { useLocation } from "react-router-dom";
 import { Notification, Refresh, Search, User } from "../../assets/icons";
+import { Menu as MenuIcon } from "lucide-react"; 
+import React from "react";
+
 import { useAuth } from "../../hooks/useAuth";
 import NotificationsPanel, {
   type NotificationItem,
 } from "../notification-panel";
 import { useState } from "react";
 
-const TopBar = () => {
+interface TopBarProps {
+  onMenuClick?: () => void;
+}
+const TopBar = ({ onMenuClick }: TopBarProps) => {
   const { user } = useAuth();
 
   const [openNotif, setOpenNotif] = useState(false);
@@ -70,12 +76,24 @@ const TopBar = () => {
       currentPage = "Activity Tracker";
 
   return (
-    <header className="sticky top-0 bg-white z-10 flex justify-between items-center px-10 h-[80px]">
+    <header className="sticky top-0 bg-white z-10 flex justify-between items-center px-3 md:px-10 h-[80px]">
       <span>
-        <p className="font-quicksand-bold text-2xl capitalize">{currentPage}</p>
+        {/* mobile hamburger */}
+        <button
+          type="button"
+          onClick={onMenuClick}
+          className="md:hidden mr-2 p-2 rounded hover:bg-gray-100"
+          aria-label="Open navigation"
+        >
+          <MenuIcon size={20} />
+        </button>
       </span>
-      <div className="flex items-center space-x-8">
-        <div className="w-[350px] h-[48px] relative">
+      <span className="flex gap-2 items-end mr-2">
+        <p className="font-quicksand-bold text-xl sm:text-2xl capitalize">{currentPage}</p>
+        {subPage && <p className="font-quicksand-medium text-[15px] -translate-y-1 capitalize text-[#727272 ]">/ {subPage}</p>}
+      </span>
+      <div className="flex items-center space-x-2 xl:space-x-8">
+        <div className="w-[250px] xl:w-[350px] h-[48px] relative hidden lg:block">
           <span className="absolute left-4 top-1/2 transform -translate-y-1/2">
             <Search />
           </span>
@@ -86,8 +104,8 @@ const TopBar = () => {
           />
         </div>
 
-        <div className="flex items-center space-x-3">
-          <div className="flex justify-center items-center w-[48px] aspect-square bg-[#EEF1FF] rounded-full">
+        <div className="flex items-center space-x-2 xl:space-x-3">
+          <div className="hidden lg:flex justify-center items-center w-[48px] aspect-square bg-[#EEF1FF] rounded-full">
             <Refresh />
           </div>
           <div
@@ -118,7 +136,7 @@ const TopBar = () => {
           </div> */}
 
           {/* USER DETAILS CONTAINER */}
-          <div className="text-left text-sm flex flex-col gap-0">
+          <div className="text-left text-sm hidden sm:flex flex-col gap-0">
             <p className="font-quicksand-Semibold text-[16px]">{user?.name}</p>
             <p className="text-[#4F4F4F] font-light text-xs">{user?.role}</p>
           </div>

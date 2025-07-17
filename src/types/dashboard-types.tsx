@@ -16,8 +16,8 @@ export interface StatusBadgeType {
 // 1. Full details used by OrderReviewPage
 export interface OrderDetails {
   id: string;
-  title: string; // e.g. "Order Review"
-  submittedAt: string; // ISO datetime
+  title: string; 
+  submittedAt: string; 
   orderType: string;
   cryptoSent: string;
   fiatAmount: number;

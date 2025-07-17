@@ -23,6 +23,7 @@ import {
 } from "../../../assets/icons";
 import type { FilterField } from "../../../components/shared/filter-panel";
 import FilterPanel from "../../../components/shared/filter-panel";
+import { exportAllRowToCsv } from "../../../utils/exportAllRow";
 
 export default function FailedOrdersPage() {
 
@@ -112,7 +113,7 @@ export default function FailedOrdersPage() {
         },
       },
       {
-        id: "status",
+        accessorKey: "status",
         header: "Status",
         cell: ({ row }) => <StatusBadge status={row.original.status} />,
       },
@@ -182,7 +183,9 @@ export default function FailedOrdersPage() {
                 Filters
               </span>
             </button>
-            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50"
+            onClick={() => exportAllRowToCsv(table, "failed-orders.csv")}
+            >
               <DownloadCloud />
               <span className="text-[14px] font-quicksand-Semibold">
                 Export
@@ -210,7 +213,7 @@ export default function FailedOrdersPage() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted(); // 'asc' | 'desc' | false
+                    // const sortDir = header.column.getIsSorted(); 
                     return (
                       <th
                         key={header.id}

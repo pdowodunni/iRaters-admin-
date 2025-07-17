@@ -1,5 +1,5 @@
 // src/utils/exportCsv.ts
-import { Table, HeaderGroup, Row } from "@tanstack/react-table";
+import type { Table, HeaderGroup, Row } from "@tanstack/react-table";
 
 /**
  * Export a @tanstack/react-table Table instance as CSV.

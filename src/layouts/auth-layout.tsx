@@ -3,9 +3,9 @@ import { GradientBackground } from "../assets/icons";
 
 const AuthLayout = () => {
   return (
-    <div className="flex items-center justify-center w-full h-screen bg-primary-2">
+    <div className="flex items-center justify-center max-w-[100vw] overflow-x-hidden w-full h-screen bg-primary-2">
       {/* GRADIENT BACKGROUND */}
-      <div className="absolute top-0 left-0 w-full h-full z-[1]">
+      <div className="absolute hidden md:block top-0 left-0 w-full h-full z-[1]">
         <div className="w-fit h-fit absolute top-0 right-0">
           <GradientBackground />
         </div>
@@ -14,11 +14,11 @@ const AuthLayout = () => {
         </div>
       </div>
 
-      <main className="grid grid-cols-2 max-s-[1280px] z-2">
-        <div>
+      <main className="flex justify-centerxl:grid xl:grid-cols-2 w-full max-w-[1280px] z-2">
+        <div className="w-full flex justify-center items-center px-2">
           <Outlet />
         </div>
-        <div className="w-full h-full flex items-center justify-center">
+        <div className="w-full h-full hidden xl:flex items-center justify-center">
           <img
             src="/images/logo.png"
             alt="IRATERS"

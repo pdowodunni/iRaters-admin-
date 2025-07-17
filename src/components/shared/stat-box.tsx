@@ -16,7 +16,7 @@ export function StatBox({
   const isPositive = changePercent >= 0;
   return (
     <div
-      className={`${bgColor} rounded-[24px] p-[24px] flex flex-col justify-between max-w-[272px] h-[132px]`}
+      className={`${bgColor} rounded-[24px] p-[24px] flex flex-col justify-between min-w-[270px] max-w-full h-[132px]`}
     >
       <div className="flex items-center justify-between">
         <span className="text-light-text text-[16px]">{label}</span>

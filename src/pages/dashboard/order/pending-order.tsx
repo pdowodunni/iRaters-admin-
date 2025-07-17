@@ -22,6 +22,7 @@ import {
   type OrderDetails,
 } from "../../../types/dashboard-types";
 import FilterPanel, { type FilterField } from "../../../components/shared/filter-panel";
+import { exportAllRowToCsv } from "../../../utils/exportAllRow";
 
 export default function PendingOrdersPage() {
   const [filters, setFilters] = useState<Record<string, any>>({});
@@ -180,7 +181,7 @@ export default function PendingOrdersPage() {
                 Filters
               </span>
             </button>
-            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50" onClick={() => exportAllRowToCsv(table, "pendind-orders.csv")}>
               <DownloadCloud />
               <span className="text-[14px] font-quicksand-Semibold">
                 Export

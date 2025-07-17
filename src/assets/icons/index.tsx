@@ -531,42 +531,42 @@ export const Money = ({ color = "#1F27B6" }: { color?: string }) => {
       <path
         d="M19.3 7.91949V13.0695C19.3 16.1495 17.54 17.4695 14.9 17.4695H6.10995C5.65995 17.4695 5.22996 17.4295 4.82996 17.3395C4.57996 17.2995 4.33996 17.2295 4.11996 17.1495C2.61996 16.5895 1.70996 15.2895 1.70996 13.0695V7.91949C1.70996 4.83949 3.46995 3.51953 6.10995 3.51953H14.9C17.14 3.51953 18.75 4.46953 19.18 6.63953C19.25 7.03953 19.3 7.44949 19.3 7.91949Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M22.3011 10.9196V16.0696C22.3011 19.1496 20.5411 20.4696 17.9011 20.4696H9.11105C8.37105 20.4696 7.70106 20.3697 7.12106 20.1497C5.93106 19.7097 5.12105 18.7997 4.83105 17.3397C5.23105 17.4297 5.66105 17.4696 6.11105 17.4696H14.9011C17.5411 17.4696 19.3011 16.1496 19.3011 13.0696V7.91962C19.3011 7.44962 19.2611 7.02965 19.1811 6.63965C21.0811 7.03965 22.3011 8.37962 22.3011 10.9196Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M10.4984 13.1394C11.9564 13.1394 13.1384 11.9574 13.1384 10.4994C13.1384 9.04136 11.9564 7.85938 10.4984 7.85938C9.04038 7.85938 7.8584 9.04136 7.8584 10.4994C7.8584 11.9574 9.04038 13.1394 10.4984 13.1394Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M4.78027 8.2998V12.6998"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M16.2217 8.2998V12.6998"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -584,62 +584,62 @@ export const BitcoinRefresh = ({ color = "#4F4F4F" }: { color?: string }) => {
       <path
         d="M4.47 11.4197L2.73 9.67969L1 11.4197"
         stroke={color}
-        stroke-width="1.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M19.5303 12.5801L21.2703 14.3201L23.0103 12.5801"
         stroke={color}
-        stroke-width="1.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M21.2595 14.3203V12.0002C21.2595 6.88024 17.1095 2.74023 11.9995 2.74023C9.07953 2.74023 6.46953 4.10027 4.76953 6.21027"
         stroke={color}
-        stroke-width="1.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M2.74023 9.67969V11.9997C2.74023 17.1197 6.89024 21.2597 12.0002 21.2597C14.9202 21.2597 17.5302 19.8997 19.2302 17.7897"
         stroke={color}
-        stroke-width="1.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9 8.5H13.38C14.35 8.5 15.13 9.38 15.13 10.25C15.13 11.22 14.35 12 13.38 12H9V8.5Z"
         stroke={color}
-        stroke-width="1.25"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9 12H14C15.1 12 16 12.78 16 13.75C16 14.72 15.1 15.5 14 15.5H9V12Z"
         stroke={color}
-        stroke-width="1.25"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M11.7998 15.5V17.25"
         stroke={color}
-        stroke-width="1.25"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M11.7998 6.75V8.5"
         stroke={color}
-        stroke-width="1.25"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.25"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -657,37 +657,37 @@ export const Wallet = ({ color = "#4F4F4F" }: { color?: string }) => {
       <path
         d="M12.66 2.51814L12.63 2.58814L9.72996 9.31814H6.87996C6.19996 9.31814 5.54996 9.45814 4.95996 9.70814L6.70996 5.52814L6.74996 5.42814L6.81996 5.26814C6.83996 5.20814 6.85996 5.14814 6.88996 5.09814C8.19996 2.06814 9.67996 1.37814 12.66 2.51814Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M18.0505 9.51758C17.6005 9.37758 17.1205 9.31758 16.6405 9.31758H9.73047L12.6305 2.58758L12.6605 2.51758C12.8105 2.56758 12.9505 2.63758 13.1005 2.69758L15.3105 3.62758C16.5405 4.13758 17.4005 4.66758 17.9205 5.30758C18.0205 5.42758 18.1005 5.53758 18.1705 5.66758C18.2605 5.80758 18.3305 5.94758 18.3705 6.09758C18.4105 6.18758 18.4405 6.27758 18.4605 6.35758C18.7305 7.19758 18.5705 8.22758 18.0505 9.51758Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M21.5217 14.1984V16.1484C21.5217 16.3484 21.5117 16.5484 21.5017 16.7484C21.3117 20.2384 19.3617 21.9984 15.6617 21.9984H7.86172C7.62172 21.9984 7.38172 21.9784 7.15172 21.9484C3.97172 21.7384 2.27172 20.0384 2.06172 16.8584C2.03172 16.6284 2.01172 16.3884 2.01172 16.1484V14.1984C2.01172 12.1884 3.23172 10.4584 4.97172 9.70836C5.57172 9.45836 6.21172 9.31836 6.89172 9.31836H16.6517C17.1417 9.31836 17.6217 9.38836 18.0617 9.51836C20.0517 10.1284 21.5217 11.9884 21.5217 14.1984Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M6.71 5.52832L4.96 9.70832C3.22 10.4583 2 12.1883 2 14.1983V11.2683C2 8.42832 4.02 6.05832 6.71 5.52832Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M21.5186 11.2677V14.1977C21.5186 11.9977 20.0586 10.1277 18.0586 9.52766C18.5786 8.22766 18.7286 7.20766 18.4786 6.35766C18.4586 6.26766 18.4286 6.17766 18.3886 6.09766C20.2486 7.05766 21.5186 9.02766 21.5186 11.2677Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -705,74 +705,74 @@ export const Bank = ({ color = "#4F4F4F" }: { color?: string }) => {
       <path
         d="M12.37 2.14984L21.37 5.74982C21.72 5.88982 22 6.30981 22 6.67981V9.99982C22 10.5498 21.55 10.9998 21 10.9998H3C2.45 10.9998 2 10.5498 2 9.99982V6.67981C2 6.30981 2.28 5.88982 2.63 5.74982L11.63 2.14984C11.83 2.06984 12.17 2.06984 12.37 2.14984Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M22 22H2V19C2 18.45 2.45 18 3 18H21C21.55 18 22 18.45 22 19V22Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M4 18V11"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8 18V11"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12 18V11"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M16 18V11"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M20 18V11"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M1 22H23"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12 8.5C12.8284 8.5 13.5 7.82843 13.5 7C13.5 6.17157 12.8284 5.5 12 5.5C11.1716 5.5 10.5 6.17157 10.5 7C10.5 7.82843 11.1716 8.5 12 8.5Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -790,44 +790,44 @@ export const People = ({ color = "#4F4F4F" }: { color?: string }) => {
       <path
         d="M18.0001 7.16C17.9401 7.15 17.8701 7.15 17.8101 7.16C16.4301 7.11 15.3301 5.98 15.3301 4.58C15.3301 3.15 16.4801 2 17.9101 2C19.3401 2 20.4901 3.16 20.4901 4.58C20.4801 5.98 19.3801 7.11 18.0001 7.16Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M16.9704 14.4402C18.3404 14.6702 19.8504 14.4302 20.9104 13.7202C22.3204 12.7802 22.3204 11.2402 20.9104 10.3002C19.8404 9.59016 18.3104 9.35016 16.9404 9.59016"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M5.97047 7.16C6.03047 7.15 6.10047 7.15 6.16047 7.16C7.54047 7.11 8.64047 5.98 8.64047 4.58C8.64047 3.15 7.49047 2 6.06047 2C4.63047 2 3.48047 3.16 3.48047 4.58C3.49047 5.98 4.59047 7.11 5.97047 7.16Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M7.00043 14.4402C5.63043 14.6702 4.12043 14.4302 3.06043 13.7202C1.65043 12.7802 1.65043 11.2402 3.06043 10.3002C4.13043 9.59016 5.66043 9.35016 7.03043 9.59016"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12.0001 14.6307C11.9401 14.6207 11.8701 14.6207 11.8101 14.6307C10.4301 14.5807 9.33008 13.4507 9.33008 12.0507C9.33008 10.6207 10.4801 9.4707 11.9101 9.4707C13.3401 9.4707 14.4901 10.6307 14.4901 12.0507C14.4801 13.4507 13.3801 14.5907 12.0001 14.6307Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9.08973 17.7804C7.67973 18.7204 7.67973 20.2603 9.08973 21.2003C10.6897 22.2703 13.3097 22.2703 14.9097 21.2003C16.3197 20.2603 16.3197 18.7204 14.9097 17.7804C13.3197 16.7204 10.6897 16.7204 9.08973 17.7804Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -845,9 +845,9 @@ export const DownloadCloud = ({ color = "#344054" }: { color?: string }) => {
       <path
         d="M9.34615 18.3653L13.5769 22.5961M13.5769 22.5961L17.8077 18.3653M13.5769 22.5961V13.0768M22.0385 18.0933C23.3304 17.0263 24.1538 15.4122 24.1538 13.6057C24.1538 10.3929 21.5493 7.78839 18.3365 7.78839C18.1054 7.78839 17.8892 7.66781 17.7719 7.46869C16.3926 5.12812 13.846 3.55762 10.9327 3.55762C6.55159 3.55762 3 7.1092 3 11.4903C3 13.6756 3.88365 15.6545 5.31312 17.0892"
         stroke={color}
-        stroke-width="2.11538"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2.11538"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -865,25 +865,25 @@ export const Edit = ({ color = "#9CA3AF" }: { color?: string }) => {
       <path
         d="M11.3954 2.13281H9.49159C4.73197 2.13281 2.82812 4.03666 2.82812 8.79627V14.5078C2.82812 19.2674 4.73197 21.1713 9.49159 21.1713H15.2031C19.9627 21.1713 21.8666 19.2674 21.8666 14.5078V12.604"
         stroke={color}
-        stroke-width="1.90385"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.90385"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M16.1936 3.10367L8.6924 10.6048C8.40682 10.8904 8.12125 11.452 8.06413 11.8614L7.6548 14.7266C7.5025 15.7642 8.23548 16.4877 9.27307 16.3449L12.1384 15.9356C12.5382 15.8785 13.0998 15.5929 13.3949 15.3073L20.8961 7.80617C22.1907 6.51155 22.7999 5.00751 20.8961 3.10367C18.9922 1.19982 17.4882 1.80905 16.1936 3.10367Z"
         stroke={color}
-        stroke-width="1.90385"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.90385"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M15.1191 4.17871C15.7569 6.45381 17.537 8.2339 19.8216 8.88121"
         stroke={color}
-        stroke-width="1.90385"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.90385"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -901,23 +901,23 @@ export const AddCircle = ({ color = "#1F27B6" }: { color?: string }) => {
       <path
         d="M10.5003 18.3332C15.0837 18.3332 18.8337 14.5832 18.8337 9.99984C18.8337 5.4165 15.0837 1.6665 10.5003 1.6665C5.91699 1.6665 2.16699 5.4165 2.16699 9.99984C2.16699 14.5832 5.91699 18.3332 10.5003 18.3332Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M7.16699 10H13.8337"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M10.5 13.3332V6.6665"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -935,30 +935,30 @@ export const DocumentDownload = ({ color = "#292D32" }: { color?: string }) => {
       <path
         d="M8.375 10.5146V15.7646L10.125 14.0146"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8.375 15.7646L6.625 14.0146"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M19.75 9.63965V14.0146C19.75 18.3896 18 20.1396 13.625 20.1396H8.375C4 20.1396 2.25 18.3896 2.25 14.0146V8.76465C2.25 4.38965 4 2.63965 8.375 2.63965H12.75"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M19.75 9.63965H16.25C13.625 9.63965 12.75 8.76465 12.75 6.13965V2.63965L19.75 9.63965Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -976,16 +976,16 @@ export const SMS = ({ color = "#9CA3AF" }: { color?: string }) => {
       <path
         d="M8.5 10.9366H3.5C2 10.9366 1 10.1866 1 8.43665V4.93665C1 3.18665 2 2.43665 3.5 2.43665H8.5C10 2.43665 11 3.18665 11 4.93665V8.43665C11 10.1866 10 10.9366 8.5 10.9366Z"
         stroke={color}
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8.5 5.18665L6.935 6.43665C6.42 6.84665 5.575 6.84665 5.06 6.43665L3.5 5.18665"
         stroke={color}
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1003,23 +1003,23 @@ export const CloseCircle = ({ color = "#9CA3AF" }: { color?: string }) => {
       <path
         d="M17.5003 32.5837C25.5212 32.5837 32.0837 26.0212 32.0837 18.0003C32.0837 9.97949 25.5212 3.41699 17.5003 3.41699C9.47949 3.41699 2.91699 9.97949 2.91699 18.0003C2.91699 26.0212 9.47949 32.5837 17.5003 32.5837Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M13.373 22.1272L21.6272 13.873"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M21.6272 22.1272L13.373 13.873"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1037,72 +1037,72 @@ export const BTC = ({ color = "#1F27B6" }: { color?: string }) => {
       <path
         d="M9 8.38086H13.6846C14.7231 8.38086 15.5654 9.31548 15.5654 10.2616C15.5654 11.3001 14.7231 12.1424 13.6846 12.1424H9V8.38086Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9 12.1309H14.3539C15.5423 12.1309 16.5 12.9732 16.5 14.0116C16.5 15.0501 15.5423 15.8924 14.3539 15.8924H9V12.1309Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12.2773 15.8809V17.7616"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9.93457 15.8809V17.7616"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12.2773 6.5V8.38077"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M9.93457 6.5V8.38077"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M10.7769 8.38086H7.5"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M10.7769 15.8809H7.5"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-miterlimit="10"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
       />
     </svg>
   );
@@ -1120,30 +1120,30 @@ export const TicketStar = ({ color = "#4F4F4F" }: { color?: string }) => {
       <path
         d="M16.9949 4H6.99488C3.16488 4 2.09488 4.92 2.00488 8.5C3.93488 8.5 5.49488 10.07 5.49488 12C5.49488 13.93 3.93488 15.49 2.00488 15.5C2.09488 19.08 3.16488 20 6.99488 20H16.9949C20.9949 20 21.9949 19 21.9949 15V9C21.9949 5 20.9949 4 16.9949 4Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8.99316 4V7.5"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8.99316 16.5V20"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M15.025 9.32991L15.645 10.5799C15.705 10.6999 15.825 10.7899 15.955 10.8099L17.335 11.0099C17.675 11.0599 17.815 11.4799 17.565 11.7199L16.565 12.6899C16.465 12.7799 16.425 12.9199 16.445 13.0599L16.685 14.4299C16.745 14.7699 16.385 15.0299 16.085 14.8699L14.855 14.2199C14.735 14.1599 14.585 14.1599 14.465 14.2199L13.235 14.8699C12.925 15.0299 12.575 14.7699 12.635 14.4299L12.875 13.0599C12.895 12.9199 12.855 12.7899 12.755 12.6899L11.765 11.7199C11.515 11.4799 11.655 11.0599 11.995 11.0099L13.375 10.8099C13.515 10.7899 13.625 10.7099 13.685 10.5799L14.295 9.32991C14.435 9.01991 14.875 9.01991 15.025 9.32991Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1161,16 +1161,16 @@ export const Copy = ({ color = "#959595" }: { color?: string }) => {
       <path
         d="M18.9163 17.0999V19.8999C18.9163 22.2333 17.983 23.1666 15.6497 23.1666H12.8497C10.5163 23.1666 9.58301 22.2333 9.58301 19.8999V17.0999C9.58301 14.7666 10.5163 13.8333 12.8497 13.8333H15.6497C17.983 13.8333 18.9163 14.7666 18.9163 17.0999Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M22.9163 13.0999V15.8999C22.9163 18.2333 21.983 19.1666 19.6497 19.1666H18.9163V17.0999C18.9163 14.7666 17.983 13.8333 15.6497 13.8333H13.583V13.0999C13.583 10.7666 14.5163 9.83325 16.8497 9.83325H19.6497C21.983 9.83325 22.9163 10.7666 22.9163 13.0999Z"
         stroke={color}
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1179,8 +1179,8 @@ export const Copy = ({ color = "#959595" }: { color?: string }) => {
 export const UploadCloud = ({ color = "#A0A4A8" }: { color?: string }) => {
   return (
     <svg
-      width="57"
-      height="57"
+      width="50"
+      height="50"
       viewBox="0 0 57 57"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -1188,9 +1188,9 @@ export const UploadCloud = ({ color = "#A0A4A8" }: { color?: string }) => {
       <path
         d="M37.341 37.3409L28.0057 28.0057M28.0057 28.0057L18.6704 37.3409M28.0057 28.0057V49.01M47.5864 42.9188C49.8627 41.6778 51.6609 39.7142 52.6972 37.3377C53.7335 34.9613 53.9489 32.3074 53.3094 29.795C52.6699 27.2825 51.212 25.0546 49.1656 23.4628C47.1193 21.871 44.6011 21.0059 42.0086 21.0042H39.068C38.3616 18.2719 37.0449 15.7353 35.2171 13.585C33.3892 11.4348 31.0976 9.72689 28.5147 8.58976C25.9318 7.45262 23.1246 6.91583 20.3044 7.01974C17.4841 7.12365 14.7241 7.86556 12.2319 9.18968C9.7396 10.5138 7.57994 12.3857 5.91526 14.6646C4.25057 16.9435 3.12417 19.5702 2.62074 22.3471C2.11732 25.124 2.24996 27.9789 3.0087 30.6972C3.76744 33.4154 5.13254 35.9263 7.00136 38.0411"
         stroke={color}
-        stroke-width="2.4711"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2.4711"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1208,9 +1208,9 @@ export const ArrowDown = ({ color = "#667085" }: { color?: string }) => {
       <path
         d="M7.99967 3.33337V12.6667M7.99967 12.6667L12.6663 8.00004M7.99967 12.6667L3.33301 8.00004"
         stroke={color}
-        stroke-width="1.33333"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.33333"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1245,23 +1245,23 @@ export const Notification = ({ color = "#292D32" }: { color?: string }) => {
       <path
         d="M15.024 4.01611C11.0244 4.01611 7.77397 7.26653 7.77397 11.2661V14.7582C7.77397 15.4953 7.4598 16.619 7.08522 17.2474L5.69563 19.5553C4.83772 20.9811 5.4298 22.564 7.00063 23.0957C12.2086 24.8357 17.8273 24.8357 23.0352 23.0957C24.4973 22.6124 25.1377 20.8844 24.3402 19.5553L22.9506 17.2474C22.5881 16.619 22.274 15.4953 22.274 14.7582V11.2661C22.274 7.27861 19.0115 4.01611 15.024 4.01611Z"
         stroke={color}
-        stroke-width="2"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
       />
       <path
         d="M17.2599 4.36668C16.8853 4.25793 16.4986 4.17334 16.0999 4.12501C14.9399 3.98001 13.8282 4.06459 12.7891 4.36668C13.1395 3.47251 14.0095 2.84418 15.0245 2.84418C16.0395 2.84418 16.9095 3.47251 17.2599 4.36668Z"
         stroke={color}
-        stroke-width="2"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M18.6484 23.5309C18.6484 25.5246 17.0172 27.1559 15.0234 27.1559C14.0326 27.1559 13.1143 26.7451 12.4618 26.0926C11.8093 25.4401 11.3984 24.5217 11.3984 23.5309"
         stroke={color}
-        stroke-width="2"
-        stroke-miterlimit="10"
+        strokeWidth="2"
+        strokeMiterlimit="10"
       />
     </svg>
   );
@@ -1279,25 +1279,25 @@ export const MessageText = ({ color = "#F4F6FA" }: { color?: string }) => {
       <path
         d="M9.77524 1.81375H5.22622C2.95171 1.81375 1.81445 2.95101 1.81445 5.22552V12.6177C1.81445 12.9304 2.07034 13.1863 2.38308 13.1863H9.77524C12.0497 13.1863 13.187 12.049 13.187 9.77454V5.22552C13.187 2.95101 12.0497 1.81375 9.77524 1.81375Z"
         stroke={color}
-        stroke-width="0.852941"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.852941"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M4.65723 6.07843H10.3435"
         stroke={color}
-        stroke-width="0.852941"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.852941"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M4.65723 8.92157H8.63762"
         stroke={color}
-        stroke-width="0.852941"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.852941"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1312,7 +1312,7 @@ export const User = ({ color = "black" }: { color?: string }) => {
       viewBox="0 0 24 24"
       fill="none"
     >
-      <circle cx="12" cy="6" r="4" stroke={color} stroke-width="1.5" />
+      <circle cx="12" cy="6" r="4" stroke={color} strokeWidth="1.5" />
       <ellipse
         opacity="0.5"
         cx="12"
@@ -1320,7 +1320,7 @@ export const User = ({ color = "black" }: { color?: string }) => {
         rx="7"
         ry="4"
         stroke={color}
-        stroke-width="1.5"
+        strokeWidth="1.5"
       />
     </svg>
   );
@@ -1329,7 +1329,7 @@ export const User = ({ color = "black" }: { color?: string }) => {
 export const StatTrend = ({ color = "#2C2C2C" }: { color?: string }) => {
   return (
 <svg width="23" height="15" viewBox="0 0 23 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M22.106 0.368787C22.4546 0.703453 22.4659 1.25736 22.1312 1.60597L16.2512 7.73097C16.0862 7.90284 15.8583 8 15.62 8C15.3817 8 15.1538 7.90284 14.9888 7.73097L11.42 4.01348L7.19087 8.41883L10.204 11.3114L0.5 14.125L2.91534 4.31432L5.92844 7.2069L10.7888 2.14404C10.9538 1.97216 11.1817 1.875 11.42 1.875C11.6583 1.875 11.8862 1.97216 12.0512 2.14404L15.62 5.86152L20.8688 0.394036C21.2035 0.0454259 21.7574 0.0341218 22.106 0.368787Z" fill={color}/>
+<path fillRule="evenodd" clipRule="evenodd" d="M22.106 0.368787C22.4546 0.703453 22.4659 1.25736 22.1312 1.60597L16.2512 7.73097C16.0862 7.90284 15.8583 8 15.62 8C15.3817 8 15.1538 7.90284 14.9888 7.73097L11.42 4.01348L7.19087 8.41883L10.204 11.3114L0.5 14.125L2.91534 4.31432L5.92844 7.2069L10.7888 2.14404C10.9538 1.97216 11.1817 1.875 11.42 1.875C11.6583 1.875 11.8862 1.97216 12.0512 2.14404L15.62 5.86152L20.8688 0.394036C21.2035 0.0454259 21.7574 0.0341218 22.106 0.368787Z" fill={color}/>
 </svg>
 
   );
@@ -1347,9 +1347,9 @@ export const CheveronDown = ({ color = "#F4F6FA" }: { color?: string }) => {
       <path
         d="M12 18L24 30L36 18"
         stroke={color}
-        stroke-width="4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1367,32 +1367,32 @@ export const LockIcon = ({ color = "#9CA3AF" }: { color?: string }) => {
       <path
         d="M4.5 8.18665V6.68665C4.5 4.20415 5.25 2.18665 9 2.18665C12.75 2.18665 13.5 4.20415 13.5 6.68665V8.18665"
         stroke={color}
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M12.75 17.1866H5.25C2.25 17.1866 1.5 16.4366 1.5 13.4366V11.9366C1.5 8.93665 2.25 8.18665 5.25 8.18665H12.75C15.75 8.18665 16.5 8.93665 16.5 11.9366V13.4366C16.5 16.4366 15.75 17.1866 12.75 17.1866Z"
         stroke={color}
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M11.9978 12.6866H12.0046"
         stroke={color}
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M8.99686 12.6866H9.00359"
         stroke={color}
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M5.99588 12.6866H6.00262"
         stroke={color}
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -1422,8 +1422,8 @@ export const GradientBackground = () => {
             y2="444.689"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#2E3891" />
-            <stop offset="1" stop-color="#4E5FF7" />
+            <stop stopColor="#2E3891" />
+            <stop offset="1" stopColor="#4E5FF7" />
           </linearGradient>
         </defs>
       </svg>

@@ -86,7 +86,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-16">
       {/* Stats grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid items-center grid-col-1 lg:grid-cols-2 2xl:grid-cols-4 gap-4">
         {stats.map((s, i) => (
           <StatBox
             key={i}

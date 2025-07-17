@@ -23,6 +23,7 @@ import {
 } from "../../../types/dashboard-types";
 import type { FilterField } from "../../../components/shared/filter-panel";
 import FilterPanel from "../../../components/shared/filter-panel";
+import { exportAllRowToCsv } from "../../../utils/exportAllRow";
 
 
 export default function CancelledOrdersPage() {
@@ -56,32 +57,32 @@ export default function CancelledOrdersPage() {
 
   const columns = useMemo<ColumnDef<OrderDetails>[]>(
     () => [
-{
-  id: "select",
-  header: ({ table }) => (
-    <input
-      type="checkbox"
-      checked={table.getIsAllRowsSelected()}
-      ref={(el) => {
-        if (el) {
-          el.indeterminate = table.getIsSomeRowsSelected();
-        }
-      }}
-      onChange={table.getToggleAllRowsSelectedHandler()}
-      className="scale-125 mx-auto"
-    />
-  ),
-  cell: ({ row }) => (
-    <input
-      type="checkbox"
-      checked={row.getIsSelected()}
-      disabled={!row.getCanSelect()}
-      onChange={row.getToggleSelectedHandler()}
-      className="scale-125 mx-auto"
-    />
-  ),
-  size: 48,
-},
+      {
+        id: "select",
+        header: ({ table }) => (
+          <input
+            type="checkbox"
+            checked={table.getIsAllRowsSelected()}
+            ref={(el) => {
+              if (el) {
+                el.indeterminate = table.getIsSomeRowsSelected();
+              }
+            }}
+            onChange={table.getToggleAllRowsSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        cell: ({ row }) => (
+          <input
+            type="checkbox"
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+            className="scale-125 mx-auto"
+          />
+        ),
+        size: 48,
+      },
       { accessorKey: "userId", header: "User ID" },
       { accessorKey: "orderType", header: "Order Type" },
       {
@@ -112,7 +113,7 @@ export default function CancelledOrdersPage() {
         },
       },
       {
-        id: "status",
+        accessorKey: "status",
         header: "Status",
         cell: ({ row }) => <StatusBadge status={row.original.status} />,
       },
@@ -182,25 +183,26 @@ export default function CancelledOrdersPage() {
                 Filters
               </span>
             </button>
-            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50">
+            <button className="flex items-center space-x-1 p-3 border border-[#D0D5DD] rounded-[8px] hover:bg-gray-50"
+            onClick={() => exportAllRowToCsv(table, "cancelled-orders.csv")}>
               <DownloadCloud />
               <span className="text-[14px] font-quicksand-Semibold">
                 Export
               </span>
             </button>
           </div>
-                              {showFilter && (
-                                <FilterPanel
-                                  fields={filterFields}
-                                  setShowFilter={setShowFilter}
-                                  initial={filters}
-                                  onApply={(vals) => {
-                                    setFilters(vals);
-                                    setShowFilter(false);
-                                  }}
-                                  onResetAll={() => setFilters({})}
-                                />
-                              )}
+            {showFilter && (
+              <FilterPanel
+                fields={filterFields}
+                setShowFilter={setShowFilter}
+                initial={filters}
+                onApply={(vals) => {
+                  setFilters(vals);
+                  setShowFilter(false);
+                }}
+                onResetAll={() => setFilters({})}
+              />
+            )}
         </div>
 
         <div className="w-full overflow-x-auto">
@@ -210,7 +212,7 @@ export default function CancelledOrdersPage() {
                 <tr key={hg.id}>
                   {hg.headers.map((header) => {
                     const canSort = header.column.getCanSort();
-                    const sortDir = header.column.getIsSorted();
+                    // const sortDir = header.column.getIsSorted();
                     return (
                       <th
                         key={header.id}
