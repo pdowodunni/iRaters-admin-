@@ -100,7 +100,7 @@ export default function DashboardPage() {
 
       {/* Line graph */}
       <div className="bg-white rounded-xl shadow p-6">
-        <div className="mb-3 flex justify-between items-center">
+        <div className="mb-3 flex overflow-y-auto max-w-full justify-between items-center">
           <div className="flex gap-4 text-[#00000066] font-quicksand-bold text-lg">
             {tab.map((itm, idx) => (
               <div
@@ -108,7 +108,7 @@ export default function DashboardPage() {
                 onClick={() => setCurrentTab(itm.name)}
                 className={`${
                   currentTab === itm.name && "text-primary-2"
-                } cursor-pointer`}
+                } cursor-pointer whitespace-nowrap`}
               >
                 {itm.name}
               </div>

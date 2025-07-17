@@ -9,7 +9,7 @@ interface AddAssetFormProps {
 }
 
 export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
-  // 1) Logo dropzone
+  // logo dropzone
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const onDrop = useCallback((files: File[]) => {
     setLogoFile(files[0]);
@@ -20,7 +20,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
     maxSize: 5 * 1024 * 1024,
   });
 
-  // 2) Form state
+  // form state
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
   const [network, setNetwork] = useState("");
@@ -30,7 +30,6 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
   const [status, setStatus] = useState<"Active" | "Inactive">("Active");
   const [about, setAbout] = useState("");
 
-  // 3) Handlers
   const addNetwork = () => {
     if (network.trim()) {
       setNetworks((prev) => [...prev, network.trim()]);
@@ -55,38 +54,43 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-[8px] shadow-lg w-full max-w-2xl"
+      className="bg-white rounded-[8px] shadow-lg w-full max-w-2xl max-h-[90vh] flex flex-col"
     >
-      {/* Header */}
-      <div className="w-full border-b-1 border-[#EAECF0] flex items-center justify-between mb-4 px-6 py-3">
-        <p className="text-xl font-quicksand-Semibold mb-4">Add Assets</p>
-        <button type="button" onClick={onCancel}>
+      {/* Header (sticky so close always visible) */}
+      <div className="sticky top-0 z-10 w-full border-b border-[#EAECF0] flex items-center justify-between px-6 py-3 bg-white">
+        <p className="text-xl font-quicksand-Semibold">Add Assets</p>
+        <button type="button" onClick={onCancel} aria-label="Close">
           <CloseCircle />
         </button>
       </div>
 
-      {/* Logo uploader */}
-      <div className="p-6 flex gap-4 flex-col relative">
+      {/* Scrollable content */}
+      <div className="p-6 flex flex-col gap-4 overflow-y-auto">
+        {/* Logo uploader */}
         <div>
-          <label className="text-xl font-quicksand-Semibold mb-4">Logo</label>
+          <label className="text-xl font-quicksand-Semibold mb-4 block">
+            Logo
+          </label>
           <div
             {...getRootProps()}
             className={`border-2 py-10 border-dashed rounded-lg p-8 flex flex-col items-center gap-3 text-center cursor-pointer ${
               isDragActive ? "border-blue-400 bg-blue-50" : "border-gray-200"
             }`}
           >
-            <input {...getInputProps()} />
+            <input {...getInputProps()} className="hidden" />
             <UploadCloud />
             <p className="text-[#A0A4A8] text-2xl">Upload Logo</p>
             <p className="text-[#A0A4A8] text-sm">
               Supported format: jpeg, png, pdf. Max file size: 5mb
             </p>
-            {logoFile && <p className="mt-2 text-gray-700">{logoFile.name}</p>}
+            {logoFile && (
+              <p className="mt-2 text-gray-700 break-all">{logoFile.name}</p>
+            )}
           </div>
         </div>
 
         {/* Name & Symbol */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block mb-1 font-medium">Asset Name</label>
             <input
@@ -111,8 +115,8 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
           </div>
         </div>
 
-        {/* Network & Add */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* Network & Exchange Rate */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block mb-1 font-medium">Network</label>
             <div className="flex flex-col gap-2">
@@ -158,23 +162,11 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
           </div>
         </div>
 
-        {/* Exchange Rate & Min Trade */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* Exchange Rate & Min Trade (duplicate field removed; keeping Min Trade) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Remove duplicate Exchange Rate (already above) */}
           <div>
-            <label className="block mb-1 font-medium">Exchange Rate</label>
-            <input
-              type="number"
-              value={exchangeRate}
-              onChange={(e) => setExchangeRate(e.target.value)}
-              placeholder="52,000,000"
-              className="w-full p-3 bg-gray-100 rounded-lg border border-transparent focus:border-gray-300"
-              required
-            />
-          </div>
-          <div>
-            <label className="block mb-1 font-medium">
-              Minimum Trade Amount
-            </label>
+            <label className="block mb-1 font-medium">Minimum Trade Amount</label>
             <input
               type="number"
               value={minTrade}
@@ -184,23 +176,25 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
               required
             />
           </div>
+          {/* spacer */}
+          <div className="hidden sm:block" />
         </div>
 
         {/* Status */}
-        <div className="w-1/2">
+        <div className="w-full sm:w-1/2">
           <label className="block mb-1 font-medium">Status</label>
           <div className="relative">
             <select
               value={status}
-              onChange={(e) =>
-                setStatus(e.target.value as "Active" | "Inactive")
-              }
+              onChange={(e) => setStatus(e.target.value as "Active" | "Inactive")}
               className="w-full p-3 bg-gray-100 rounded-lg border border-transparent focus:border-gray-300 appearance-none"
             >
               <option>Active</option>
               <option>Inactive</option>
             </select>
-            <CheveronDown />
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
+              <CheveronDown />
+            </span>
           </div>
         </div>
 
@@ -216,7 +210,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end space-x-4">
+        <div className="flex justify-end space-x-4 pt-2">
           <button
             type="button"
             onClick={onCancel}

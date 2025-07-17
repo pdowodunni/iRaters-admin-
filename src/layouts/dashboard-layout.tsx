@@ -8,7 +8,7 @@ const DashboardLayout = () => {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
-    <div className="max-h-screen overflow-y-hidden w-full grid md:grid-cols-[256px_1fr] max-w-[100vw] overflow-x-hidden">
+    <div className="max-h-[100svh] overflow-y-hidden w-full grid md:grid-cols-[256px_1fr] max-w-[100vw] overflow-x-hidden">
       <Sidebar />
       <div className="bg-[#F4F6FA] overflow-x-auto">
         <TopBar onMenuClick={() => setMobileOpen(true)}/>

@@ -175,7 +175,7 @@ export default function ReportsPage() {
   return (
     <div className="space-y-8">
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid items-center grid-col-1 lg:grid-cols-2 2xl:grid-cols-4 gap-4">
         {stats.map((s, i) => (
           <StatBox
             key={i}
@@ -192,7 +192,7 @@ export default function ReportsPage() {
           <div className="table-head">
             <p className="text-lg font-semibold m-0 p-0">Reports</p>
             <div className="flex justify-center gap-5 items-center">
-              <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800"               onClick={() => {
+              <button className="flex items-center space-x-1 text-gray-600 hover:text-gray-800" onClick={() => {
                 setShowFilter((v) => !v);
               }}>
                 <FilterLines />
@@ -200,11 +200,11 @@ export default function ReportsPage() {
                   Filters
                 </span>
               </button>
-              <button className="flex items-center hover:bg-gray-50">
+              {/* <button className="flex items-center hover:bg-gray-50">
                 <span className="text-[14px] font-quicksand-Semibold text-primary-2">
                   Download All
                 </span>
-              </button>
+              </button> */}
 
               <select className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none">
                 <option>7 days</option>
@@ -213,18 +213,18 @@ export default function ReportsPage() {
                 <option>90 days</option>
               </select>
             </div>
-                      {showFilter && (
-                        <FilterPanel
-                          fields={filterFields}
-                          setShowFilter={setShowFilter}
-                          initial={filters}
-                          onApply={(vals) => {
-                            setFilters(vals);
-                            setShowFilter(false);
-                          }}
-                          onResetAll={() => setFilters({})}
-                        />
-                      )}
+              {showFilter && (
+                <FilterPanel
+                  fields={filterFields}
+                  setShowFilter={setShowFilter}
+                  initial={filters}
+                  onApply={(vals) => {
+                    setFilters(vals);
+                    setShowFilter(false);
+                  }}
+                  onResetAll={() => setFilters({})}
+                />
+              )}
           </div>
 
           <div className="overflow-x-auto">

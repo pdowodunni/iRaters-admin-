@@ -220,16 +220,23 @@ const AssetManagement = () => {
             </button>
           </div>
         </div>
-        {addAssest && (
-          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg w-[600px] p-0 relative">
-              <AddAssetForm
-                onSubmit={() => console.log("Submin")}
-                onCancel={() => setAddAssest(false)}
-              />
-            </div>
-          </div>
-        )}
+{addAssest && (
+  <div
+    className="fixed inset-0 z-100 bg-black/40 flex items-start sm:items-center justify-center p-4 overflow-y-auto"
+    onClick={() => setAddAssest(false)} // click overlay to close
+  >
+    <div
+      className="w-full max-w-[600px]"
+      onClick={(e) => e.stopPropagation()} // prevent overlay close when clicking form
+    >
+      <AddAssetForm
+        onSubmit={() => console.log("Submit")}
+        onCancel={() => setAddAssest(false)}
+      />
+    </div>
+  </div>
+)}
+
       </div>
     </div>
   );

@@ -55,7 +55,7 @@ const System = () => {
   return (
     <div className="w-full">
       {/* <----------- Tab -----------> */}
-      <div className="p-4 mb-20 overflow-x-auto">
+      <div className="p-4 mb-20 overflow-x-auto z-1">
         <nav className="flex flex-nowrap justify-between relative">
           {tabs.map(({ to, label, icon: Icon }) => (
             <NavLink
