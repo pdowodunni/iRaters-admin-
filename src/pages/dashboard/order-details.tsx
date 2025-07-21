@@ -15,11 +15,12 @@ import { type OrderDetails } from "../../types/dashboard-types";
 import { CheveronDown, Copy, UploadCloud } from "../../assets/icons";
 import { RichTextToolbar } from "../../components/text-editor-toolbar";
 import UpdateStatusButton from "../../components/shared/status-dropdown";
-import { listItem } from "@tiptap/pm/schema-list";
+import { useAlert } from "../../contexts/alert-context";
 
 export default function OrderReviewPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const {show} = useAlert()
 
   // GET ALL THE ORDER DETAILS
   const order = location.state as OrderDetails;
@@ -29,6 +30,13 @@ export default function OrderReviewPage() {
     navigate(-1);
     return null;
   }
+
+    const copyToClipboard = (text: string) => {
+    if (!text) return;
+    navigator.clipboard.writeText(text).catch(() => {
+      show("Failed to copy content!", "error")
+    });
+  };
 
   // FORMAT DATE, PROLLY NOT NECCESSARY
   const fmt = (iso: string) => {
@@ -117,9 +125,21 @@ export default function OrderReviewPage() {
               ].map(([dt, dd]) => (
                 <React.Fragment key={dt}>
                   <dt className="text-gray-600">{dt}</dt>
-                  <dd className="">
-                    {dd} {dt === "Wallet Received" && <Copy />}
-                  </dd>
+                  <dd className="flex items-center gap-1">
+                  {dd}
+                  {dt === "Wallet Received" && (
+                    <button
+                      type="button"
+                      onClick={() => {copyToClipboard(String(dd))
+                        show("Wallet Address Copied!", "success");
+                      }}
+                      aria-label="Copy wallet address"
+                      className="p-1 hover:text-primary-2 cursor-pointer"
+                    >
+                      <Copy />
+                    </button>
+                  )}
+                </dd>
                 </React.Fragment>
               ))}
             </dl>
@@ -135,9 +155,21 @@ export default function OrderReviewPage() {
               ].map(([dt, dd]) => (
                 <React.Fragment key={dt}>
                   <dt className="text-gray-600">{dt}</dt>
-                  <dd className="flex items-center">
-                    {dd} {dt === "Account Number" && <Copy />}
-                  </dd>
+                  <dd className="flex items-center gap-1">
+                  {dd}
+                  {dt === "Account Number" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        show("Account Number Copied!", "success")
+                        copyToClipboard(String(dd))}}
+                      aria-label="Copy account number"
+                      className="p-1 hover:text-primary-2 cursor-pointer"
+                    >
+                      <Copy />
+                    </button>
+                  )}
+                </dd>
                 </React.Fragment>
               ))}
             </dl>
