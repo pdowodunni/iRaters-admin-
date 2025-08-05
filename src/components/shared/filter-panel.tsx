@@ -1,5 +1,4 @@
 import React, { useState, type Dispatch, type SetStateAction } from "react";
-import { X } from "lucide-react";
 import { CloseCircle } from "../../assets/icons";
 
 export type FilterField =
