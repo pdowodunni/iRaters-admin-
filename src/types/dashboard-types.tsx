@@ -11,9 +11,7 @@ export interface StatusBadgeType {
     | "inactive";
 }
 
-// src/data/orders.ts
 
-// 1. Full details used by OrderReviewPage
 export interface OrderDetails {
   id: string;
   title: string; 
@@ -37,7 +35,7 @@ export interface OrderDetails {
   status: "completed" | "pending" | "cancelled" | "failed";
 }
 
-// 2. Summary used in table
+
 export type OrderSummary = Pick<
   OrderDetails,
   | "id"
@@ -50,7 +48,7 @@ export type OrderSummary = Pick<
   | "status"
 > & { admin: string };
 
-// 3. Generate mock full details
+
 export const ordersDetails: OrderDetails[] = Array.from({ length: 30 }).map(
   (_, i) => {
     const id = `ord-${i + 1}`;
@@ -81,7 +79,6 @@ export const ordersDetails: OrderDetails[] = Array.from({ length: 30 }).map(
   }
 );
 
-// 4. Derive the summary array for the table
 export const allOrders: OrderSummary[] = ordersDetails.map((o) => ({
   id: o.id,
   userId: o.userId,

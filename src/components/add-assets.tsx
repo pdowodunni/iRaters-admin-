@@ -9,7 +9,6 @@ interface AddAssetFormProps {
 }
 
 export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
-  // logo dropzone
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const onDrop = useCallback((files: File[]) => {
     setLogoFile(files[0]);
@@ -20,7 +19,6 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
     maxSize: 5 * 1024 * 1024,
   });
 
-  // form state
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
   const [network, setNetwork] = useState("");
