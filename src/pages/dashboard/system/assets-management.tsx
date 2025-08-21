@@ -15,6 +15,7 @@ import {
   FilterLines,
 } from "../../../assets/icons";
 import { AddAssetForm } from "../../../components/add-assets";
+import { useGetAssets, useAddAssetsMutation } from "../../../services/dashboard";
 
 type Asset = {
   id: string;
@@ -24,48 +25,16 @@ type Asset = {
   symbol: string;
   minTrade: number;
   rate: number;
-  isActive: boolean;
+  status: string;
 };
 
 const AssetManagement = () => {
-  // 1. MOCK DATA
-  const data = useMemo<Asset[]>(
-    () => [
-      {
-        id: "btc",
-        logoUrl: "/images/bitcoin.png",
-        name: "Bitcoin",
-        network: "Bitcoin",
-        symbol: "BTC",
-        minTrade: 10000,
-        rate: 52000000,
-        isActive: true,
-      },
-      {
-        id: "eth",
-        logoUrl: "/images/etherium.png",
-        name: "Ethereum",
-        network: "TRC20",
-        symbol: "ETH",
-        minTrade: 5520,
-        rate: 1520,
-        isActive: true,
-      },
-      {
-        id: "usdt",
-        logoUrl: "/images/tether.png",
-        name: "Tether",
-        network: "ERC20",
-        symbol: "USDT",
-        minTrade: 7000,
-        rate: 38000000,
-        isActive: false,
-      },
-    ],
-    []
-  );
+  const { assets, isLoading, isError, error } = useGetAssets();
+  const { mutateAsync: addAssets, isPending } = useAddAssetsMutation();
 
-  // 2. COLUMN DEFINITIONS
+  const data = useMemo<Asset[]>(() => assets?.data || [], [assets?.data]);
+
+
   const columns = useMemo<ColumnDef<Asset>[]>(
     () => [
       {
@@ -75,7 +44,7 @@ const AssetManagement = () => {
         size: 48,
       },
       {
-        accessorKey: "logoUrl",
+        accessorKey: "logo",
         header: "Logo",
         cell: ({ getValue }) => (
           <img
@@ -91,15 +60,15 @@ const AssetManagement = () => {
         header: "Token Name",
       },
       {
-        accessorKey: "network",
-        header: "Network",
+        accessorKey: "description",
+        header: "Description",
       },
       {
         accessorKey: "symbol",
         header: "Symbol",
       },
       {
-        accessorKey: "minTrade",
+        accessorKey: "minTradeAmount",
         header: "Min Trade",
         cell: ({ getValue }) => `₦${Number(getValue()).toLocaleString()}`,
       },
@@ -112,7 +81,7 @@ const AssetManagement = () => {
         id: "status",
         header: "Status",
         cell: ({ row }) => {
-          const s = row.original.isActive;
+          const s = row.original.status;
           return <StatusBadge status={s ? "active" : "inactive"} />;
         },
       },
@@ -220,22 +189,23 @@ const AssetManagement = () => {
             </button>
           </div>
         </div>
-{addAssest && (
-  <div
-    className="fixed inset-0 z-100 bg-black/40 flex items-start sm:items-center justify-center p-4 overflow-y-auto"
-    onClick={() => setAddAssest(false)} // click overlay to close
-  >
-    <div
-      className="w-full max-w-[600px]"
-      onClick={(e) => e.stopPropagation()} // prevent overlay close when clicking form
-    >
-      <AddAssetForm
-        onSubmit={() => console.log("Submit")}
-        onCancel={() => setAddAssest(false)}
-      />
-    </div>
-  </div>
-)}
+        {addAssest && (
+          <div
+            className="fixed inset-0 z-100 bg-black/40 flex items-start sm:items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setAddAssest(false)} // click overlay to close
+          >
+            <div
+              className="w-full max-w-[600px]"
+              onClick={(e) => e.stopPropagation()} // prevent overlay close when clicking form
+            >
+              <AddAssetForm
+                onSubmit={addAssets}
+                isLoading={isPending}
+                onCancel={() => setAddAssest(false)}
+              />
+            </div>
+          </div>
+        )}
 
       </div>
     </div>
