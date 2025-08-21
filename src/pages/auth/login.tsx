@@ -3,6 +3,10 @@ import { Eye, LockIcon, SMS } from "../../assets/icons";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useAlert } from "../../contexts/alert-context";
+import { useMutation } from "@tanstack/react-query";
+import { loginUser } from "../../funcs/auth";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 interface LoginFormProps {
   onSubmit: (email: string, password: string, remember: boolean) => void;
@@ -13,25 +17,50 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
   const { login } = useAuth();
+  console.log(login)
   const { show } = useAlert();
+  const mutation = useMutation({
+    mutationFn: loginUser,
+    onSuccess: (data: any) => {
+      console.log(data)
+      login(data);
+      toast.success("Login was successful!");
+      // localStorage.setItem("email", data.data.email);
+      // navigate('/dashboard');
+    },
+    onError: (err: any) => {
+      let errorMessage = "Invalid email, phone number or password";
+      console.log("Login error:", err);
+
+      if (!err.response) {
+        errorMessage = "Network error. Please check your connection and try again.";
+      } else if (err.response.data?.message === "Kindly verify your identity") {
+        toast.info("Please verify your identity to continue.");
+        navigate("/verify-identity")
+        return;
+      } else if (err.response.status >= 500) {
+        errorMessage = "Server error. Please try again later.";
+      } else if (err.response.data?.message) {
+        errorMessage = err.response.data.message;
+      }
+
+      setError(errorMessage);
+      toast.error(errorMessage);
+      console.error("Login error:", err);
+    }
+
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email !== "deetester@gmail.com") {
-      setEmail("");
-      setPassword("");
-      show("Invalid Login Credentials!", "error");
-      return;
+    const payload = {
+      email,
+      password
     }
-    login({
-      id: "007",
-      name: "Dee Test'er",
-      email: "deetester@gmail.com",
-      token: "jbodiohipw9-30130kopdk30",
-      role: "Super Admin",
-    });
+    mutation.mutate(payload);
     show("Loging Successful!", "success");
   };
 

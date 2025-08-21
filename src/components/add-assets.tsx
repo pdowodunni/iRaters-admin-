@@ -6,9 +6,10 @@ import { CheveronDown, CloseCircle, UploadCloud } from "../assets/icons";
 interface AddAssetFormProps {
   onSubmit: (asset: FormData) => void;
   onCancel: () => void;
+  isLoading?: boolean;
 }
 
-export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
+export function AddAssetForm({ onSubmit, onCancel, isLoading }: AddAssetFormProps) {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const onDrop = useCallback((files: File[]) => {
     setLogoFile(files[0]);
@@ -38,14 +39,12 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const form = new FormData();
-    if (logoFile) form.append("logo", logoFile);
+    if (logoFile) form.append("image", logoFile);
     form.append("name", name);
     form.append("symbol", symbol);
-    networks.forEach((n) => form.append("networks[]", n));
-    form.append("exchangeRate", exchangeRate);
-    form.append("minTrade", minTrade);
-    form.append("status", status);
-    form.append("about", about);
+    form.append("rate", exchangeRate);
+    form.append("minTradeAmount", minTrade);
+    form.append("description", about);
     onSubmit(form);
   };
 
@@ -71,9 +70,8 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
           </label>
           <div
             {...getRootProps()}
-            className={`border-2 py-10 border-dashed rounded-lg p-8 flex flex-col items-center gap-3 text-center cursor-pointer ${
-              isDragActive ? "border-blue-400 bg-blue-50" : "border-gray-200"
-            }`}
+            className={`border-2 py-10 border-dashed rounded-lg p-8 flex flex-col items-center gap-3 text-center cursor-pointer ${isDragActive ? "border-blue-400 bg-blue-50" : "border-gray-200"
+              }`}
           >
             <input {...getInputProps()} className="hidden" />
             <UploadCloud />
@@ -114,7 +112,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
         </div>
 
         {/* Network & Exchange Rate */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block mb-1 font-medium">Network</label>
             <div className="flex flex-col gap-2">
@@ -158,7 +156,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
               required
             />
           </div>
-        </div>
+        </div> */}
 
         {/* Exchange Rate & Min Trade (duplicate field removed; keeping Min Trade) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -178,7 +176,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
           <div className="hidden sm:block" />
         </div>
 
-        {/* Status */}
+        {/* 
         <div className="w-full sm:w-1/2">
           <label className="block mb-1 font-medium">Status</label>
           <div className="relative">
@@ -194,7 +192,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
               <CheveronDown />
             </span>
           </div>
-        </div>
+        </div> */}
 
         {/* About */}
         <div>
@@ -220,7 +218,7 @@ export function AddAssetForm({ onSubmit, onCancel }: AddAssetFormProps) {
             type="submit"
             className="px-6 py-3 bg-primary-2 text-white rounded-lg"
           >
-            Add Asset
+            {isLoading ? "Adding..." : "Add Asset"}
           </button>
         </div>
       </div>

@@ -26,9 +26,11 @@ import OrderManagementPage from "./pages/dashboard/order";
 import CancelledOrdersPage from "./pages/dashboard/order/cancelled-order";
 import FailedOrdersPage from "./pages/dashboard/order/failed-order";
 import OrderReviewPage from "./pages/dashboard/order-details";
+import { ToastContainer } from "react-toastify";
 
 const AppRoutes = () => {
   return (
+    <>
     <Routes>
       {/* Auth Pages */}
       <Route element={<AuthLayout />}>
@@ -92,7 +94,10 @@ const AppRoutes = () => {
 
       {/* Fallback */}
       <Route path="*" element={<div>404 Not Found</div>} />
+   
     </Routes>
+       <ToastContainer />
+       </>
   );
 };
 
